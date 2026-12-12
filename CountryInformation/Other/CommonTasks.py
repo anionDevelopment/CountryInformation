@@ -73,11 +73,13 @@ class CountryData:
             assert_not_none(official_name_in_english)
             country_code: str = dataset["cca2"]
             assert_not_none(country_code)
+            country_code_iso3166_1_alpha_3: str = dataset["cca3"]
+            assert_not_none(country_code_iso3166_1_alpha_3)
             flag_emoji: str = get_flag_emoji_for_country_code(country_code)
             file_content = file_content+f'        languages_for_{country_code}: list[Language] = []\n'
             for language_abbreviation_iso639_3, language_name in dataset["languages"].items():  # pylint:disable=unused-variable
                 file_content = file_content+f'        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("{language_abbreviation_iso639_3}"):\n            languages_for_{country_code}.append(language_utilities.get_language_from_code_iso639_3("{language_abbreviation_iso639_3}"))\n'
-            file_content = file_content+f'        result.append(Country("{common_name_in_english}", "{official_name_in_english}", "{country_code}", "{flag_emoji}", languages_for_{country_code}))\n        \n'
+            file_content = file_content+f'        result.append(Country("{common_name_in_english}", "{official_name_in_english}", "{country_code}", "{country_code_iso3166_1_alpha_3}", "{flag_emoji}", languages_for_{country_code}))\n        \n'
     file_content = file_content+"\n        return result\n"
     GeneralUtilities.ensure_file_exists(target_file)
     GeneralUtilities.write_text_to_file(target_file, file_content)
@@ -120,6 +122,18 @@ def get_data_from_submodule(codeunit_folder: str) -> None:
     target_file = os.path.join(target_folder, "Countries.json")
     shutil.copyfile(src_file, target_file)
     format_json_file(target_file)
+    copy_flags_from_submodule(upstream_folder, target_folder, json.loads(GeneralUtilities.read_text_from_file(target_file)))
+
+
+@GeneralUtilities.check_arguments
+def copy_flags_from_submodule(upstream_folder: str, target_folder: str, datasets) -> None:
+    flags_target_folder = os.path.join(target_folder, "Flags")
+    GeneralUtilities.ensure_folder_exists_and_is_empty(flags_target_folder)
+    for dataset in datasets:
+        file_name = f"{dataset['cca3'].lower()}.svg"  # file-name is the ISO 3166-1 alpha-3 country-code
+        src_file = os.path.join(upstream_folder, "data", file_name)
+        GeneralUtilities.assert_file_exists(src_file)
+        shutil.copyfile(src_file, os.path.join(flags_target_folder, file_name))
  
 def common_tasks():
     file = str(Path(__file__).absolute())
