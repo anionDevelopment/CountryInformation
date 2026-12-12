@@ -205,7 +205,7 @@ class CountryInformation(unittest.TestCase):
         all_countries: list[Country] = ci.get_all_countries()
         countries_file = os.path.join(target_folder, "Countries.csv")
         GeneralUtilities.ensure_file_exists(countries_file)
-        countries_lines = [f"{country.common_name_in_english};{country.country_code};{country.official_name_in_english};{country.country_code_iso3166_1_alpha_3}" for country in all_countries]
+        countries_lines = [f"{country.common_name_in_english};{country.country_code};{country.official_name_in_english};{country.country_code_iso3166_1_alpha_3};{country.flag_emoji}" for country in all_countries]
         GeneralUtilities.write_lines_to_file(countries_file, countries_lines)
         self.__assert_no_duplicated_country_entries(all_countries)
 
