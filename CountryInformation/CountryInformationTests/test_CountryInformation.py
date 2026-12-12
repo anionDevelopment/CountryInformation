@@ -46,6 +46,34 @@ class CountryInformation(unittest.TestCase):
         assert filipino_languages[0].name_in_english == "Filipino"
         assert filipino_languages[0].abbreviation_iso639_1 == "tl"
 
+    def test_get_translation_framework_language_codes_for_german(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+        german = [language for language in ci.get_all_languages() if language.abbreviation_iso639_3 == "deu"][0]
+
+        # act
+        angular_language_code = ci.get_angular_language_code(german)
+        flutter_language_code = ci.get_flutter_language_code(german)
+
+        # assert
+        assert angular_language_code == "de"
+        assert flutter_language_code == "de"
+
+    def test_get_translation_framework_language_codes_for_filipino(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+        filipino = [language for language in ci.get_all_languages() if language.abbreviation_iso639_3 == "fil"][0]
+
+        # act
+        angular_language_code = ci.get_angular_language_code(filipino)
+        flutter_language_code = ci.get_flutter_language_code(filipino)
+
+        # assert
+        assert angular_language_code == "fil"
+        assert flutter_language_code == "fil"
+
     def test_get_all_common_culture_language_combinations(self) -> None:
 
         # arrange
@@ -163,6 +191,11 @@ class CountryInformation(unittest.TestCase):
         language_lines = [f"{language.name_in_english};{language.abbreviation_iso639_1};{language.abbreviation_iso639_3}" for language in all_languages]
         GeneralUtilities.write_lines_to_file(languages_file, language_lines)
         self.__assert_no_duplicated_language_entries(all_languages)
+
+        framework_notations_of_languages_file = os.path.join(target_folder, "FrameworkNotationsOfLanguages.csv")  # columns: language;iso639-3-code;angular-notation;flutter-notation
+        GeneralUtilities.ensure_file_exists(framework_notations_of_languages_file)
+        framework_notations_of_languages_lines = [f"{language.name_in_english};{language.abbreviation_iso639_3};{ci.get_angular_language_code(language)};{ci.get_flutter_language_code(language)}" for language in all_languages]
+        GeneralUtilities.write_lines_to_file(framework_notations_of_languages_file, framework_notations_of_languages_lines)
 
         all_common_culture_language_combinations = ci.get_all_common_culture_language_combinations()
         common_culture_language_combinations_file = os.path.join(target_folder, "CommonCultureLanguageCombinations.csv")
