@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "countryinformation"
-version = "1.0.15"
+version = "1.0.16"
 authors = [{ name = "Marius Göcke", email = "marius.goecke@gmail.com" }]
 description = "CountryInformation is a project to provide certain country- and language-information in a way which is well processable programmatically."
 readme = "ReadMe.md"

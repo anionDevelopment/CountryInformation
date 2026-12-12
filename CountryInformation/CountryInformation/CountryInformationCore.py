@@ -8,7 +8,7 @@ from .CacheForCountries import CacheForCountries
 from .CacheForLanguages import CacheForLanguages
 from .TranslationFrameworkLanguageCodeUtilities import TranslationFrameworkLanguageCodeUtilities
 
-version = "1.0.15"
+version = "1.0.16"
 __version__ = version
 
 
