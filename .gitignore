@@ -1,4 +1,4 @@
-﻿Other/Resources/PlantUML/plantuml.jar
+Other/Resources/PlantUML/plantuml.jar
 Other/Resources/CycloneDXCLI/cyclonedx-cli.exe
 
 CLAUDE.local.md
@@ -6,3 +6,4 @@ CLAUDE.local.md
 .claude/*.lock
 Other/Logs
 Other/Resources/Artifacts
+/.notes/

@@ -7,7 +7,7 @@ from .CultureUtilities import CultureUtilities
 from .CacheForCountries import CacheForCountries
 from .CacheForLanguages import CacheForLanguages
 
-version = "1.0.13"
+version = "1.0.15"
 __version__ = version
 
 
