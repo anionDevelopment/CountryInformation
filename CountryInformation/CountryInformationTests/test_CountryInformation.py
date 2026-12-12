@@ -1,4 +1,5 @@
 import os
+import zipfile
 import unittest
 from ScriptCollection.GeneralUtilities import GeneralUtilities
 from ..CountryInformation.Language import Language
@@ -19,6 +20,18 @@ class CountryInformation(unittest.TestCase):
         # assert
         assert 0 < len(all_countries)
         # TODO add more assertions
+
+    def test_get_all_countries_contains_alpha_3_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        all_countries = ci.get_all_countries()
+
+        # assert
+        austria = [country for country in all_countries if country.country_code == "AT"][0]
+        assert austria.country_code_iso3166_1_alpha_3 == "AUT"
 
     def test_get_all_languages(self) -> None:
 
@@ -167,9 +180,20 @@ class CountryInformation(unittest.TestCase):
         self.__assert_no_duplicates([x.common_name_in_english for x in all_countries],"common_name_in_english")
         self.__assert_no_duplicates([x.country_code for x in all_countries],"country_code")
         self.__assert_no_duplicates([x.official_name_in_english for x in all_countries],"official_name_in_english")
+        self.__assert_no_duplicates([x.country_code_iso3166_1_alpha_3 for x in all_countries],"country_code_iso3166_1_alpha_3")
 
     def __assert_no_duplicated_language_entries(self,all_languages:list[Language]):
         self.__assert_no_duplicates([x.abbreviation_iso639_3 for x in all_languages],"abbreviation_iso639_3")
+
+    def __create_zip_file(self, source_folder: str, folder_name_in_zip_file: str, zip_file: str) -> None:
+        # entries are sorted and have a fixed timestamp so that the zip-file only changes when the content changes.
+        fixed_timestamp = (1980, 1, 1, 0, 0, 0)
+        with zipfile.ZipFile(zip_file, "w") as zip_file_object:
+            for file_name in sorted(os.listdir(source_folder)):
+                zip_entry = zipfile.ZipInfo(f"{folder_name_in_zip_file}/{file_name}", fixed_timestamp)
+                zip_entry.compress_type = zipfile.ZIP_DEFLATED
+                with open(os.path.join(source_folder, file_name), "rb") as source_file:
+                    zip_file_object.writestr(zip_entry, source_file.read())
 
     def test_generate_artifacts(self) -> None:  # just to see in the artifacts which data are available in the library
 
@@ -181,9 +205,13 @@ class CountryInformation(unittest.TestCase):
         all_countries: list[Country] = ci.get_all_countries()
         countries_file = os.path.join(target_folder, "Countries.csv")
         GeneralUtilities.ensure_file_exists(countries_file)
-        countries_lines = [f"{country.common_name_in_english};{country.country_code};{country.official_name_in_english}" for country in all_countries]
+        countries_lines = [f"{country.common_name_in_english};{country.country_code};{country.official_name_in_english};{country.country_code_iso3166_1_alpha_3};{country.flag_emoji}" for country in all_countries]
         GeneralUtilities.write_lines_to_file(countries_file, countries_lines)
         self.__assert_no_duplicated_country_entries(all_countries)
+
+        flags_source_folder = GeneralUtilities.resolve_relative_path("../Other/Resources/RawData/Flags", current_folder)
+        flags_zip_file = os.path.join(target_folder, "Flags.zip")
+        self.__create_zip_file(flags_source_folder, "flags", flags_zip_file)
 
         all_languages: list[Language] = ci.get_all_languages()
         languages_file = os.path.join(target_folder, "Languages.csv")
