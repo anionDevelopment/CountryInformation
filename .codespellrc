@@ -1,0 +1,5 @@
+[codespell]
+# Skip VCS, generated/build output, bulk reference data and the third-party git submodule.
+skip = ./.git,./CountryInformation/build,./CountryInformation/Other/Artifacts,./CountryInformation/CountryInformation.egg-info,./CountryInformation/Other/Resources/Data,./CountryInformation/Other/Resources/RawData,./Other/Resources/Submodules
+# The following are ISO 639 language codes (string literals / dict values / case labels in the country/language data), not misspellings.
+ignore-words-list = nd,som,tha,vie,toi,fo,sme,te,wel

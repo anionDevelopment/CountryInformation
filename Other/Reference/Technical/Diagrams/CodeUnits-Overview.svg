@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" contentStyleType="text/css" data-diagram-type="DESCRIPTION" height="190px" preserveAspectRatio="none" style="width:947px;height:190px;background:#FFFFFF;" version="1.1" viewBox="0 0 947 190" width="947px" zoomAndPan="magnify">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" data-diagram-type="DESCRIPTION" style="width:947px;height:190px;background:#FFFFFF;" width="947px" height="190px" viewBox="0 0 947 190" zoomAndPan="magnify" preserveAspectRatio="none" contentStyleType="text/css">
   <defs />
-  <g>
+  <g font-family="sans-serif" lengthAdjust="spacing">
     <g class="title" data-source-line="2">
-      <text fill="#000000" font-family="'DejaVu Sans'" font-size="14" font-weight="700" lengthAdjust="spacing" textLength="261.4746" x="339.5601" y="22.9951">CodeUnits of CountryInformation</text>
+      <text x="339.56" y="22.995" fill="#000" font-size="14" textLength="261.475" font-weight="700" font-family="'DejaVu Sans'">CodeUnits of CountryInformation</text>
     </g>
-    <g class="entity" data-qualified-name="CountryInformation" data-source-line="4" id="ent0001">
-      <rect fill="#F1F1F1" height="46.2969" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="176.9033" x="381" y="44.2969" />
-      <rect fill="#F1F1F1" height="10" style="stroke:#181818;stroke-width:0.5;" width="15" x="537.9033" y="49.2969" />
-      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="535.9033" y="51.2969" />
-      <rect fill="#F1F1F1" height="2" style="stroke:#181818;stroke-width:0.5;" width="4" x="535.9033" y="55.2969" />
-      <text fill="#000000" font-family="'DejaVu Sans'" font-size="14" lengthAdjust="spacing" textLength="136.9033" x="396" y="77.292">CountryInformation</text>
+    <g class="entity" data-qualified-name="CountryInformation" id="ent0001" data-source-line="4">
+      <rect x="380.85" y="44.297" width="176.903" height="46.297" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" rx="2.5" ry="2.5" />
+      <rect x="537.753" y="49.297" width="15" height="10" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="535.753" y="51.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <rect x="535.753" y="55.297" width="4" height="2" fill="#F1F1F1" style="stroke:#181818;stroke-width:0.5;" />
+      <text x="395.85" y="77.292" fill="#000" font-size="14" textLength="136.903" font-family="'DejaVu Sans'">CountryInformation</text>
     </g>
-    <g class="entity" data-qualified-name="CountryInformationNote" data-source-line="6" id="ent0002">
-      <path d="M6,150.2969 L6,175.4297 A0,0 0 0 0 6,175.4297 L932.5947,175.4297 A0,0 0 0 0 932.5947,175.4297 L932.5947,160.2969 L922.5947,150.2969 L473.5,150.2969 L469.5,90.4569 L465.5,150.2969 L6,150.2969 A0,0 0 0 0 6,150.2969" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" />
-      <path d="M922.5947,150.2969 L922.5947,160.2969 L932.5947,160.2969 L922.5947,150.2969" fill="#FEFFDD" style="stroke:#181818;stroke-width:0.5;" />
-      <text fill="#000000" font-family="'DejaVu Sans'" font-size="13" lengthAdjust="spacing" textLength="905.5947" x="12" y="167.3638">CountryInformation is a project to provide certain country- and language-information in a way which is well processable programmatically.</text>
+    <g class="entity" data-qualified-name="CountryInformationNote" id="ent0002" data-source-line="6">
+      <path d="M6,150.597 L6,175.73 A0,0 0 0 0 6,175.73 L932.595,175.73 A0,0 0 0 0 932.595,175.73 L932.595,160.597 L922.595,150.597 L473.3,150.597 L469.3,90.657 L465.3,150.597 L6,150.597 A0,0 0 0 0 6,150.597" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <path d="M922.595,150.597 L922.595,160.597 L932.595,160.597 L922.595,150.597" style="stroke:#181818;stroke-width:0.5;" fill="#FEFFDD" />
+      <text x="12" y="167.664" fill="#000" font-size="13" textLength="905.595" font-family="'DejaVu Sans'">CountryInformation is a project to provide certain country- and language-information in a way which is well processable programmatically.</text>
     </g>
   </g>
 </svg>

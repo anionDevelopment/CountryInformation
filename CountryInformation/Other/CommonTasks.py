@@ -125,7 +125,7 @@ def common_tasks():
     file = str(Path(__file__).absolute())
     codeunit_folder = GeneralUtilities.resolve_relative_path("..", os.path.dirname(file))
     tf:TFCPS_CodeUnitSpecific_Python_Functions=TFCPS_CodeUnitSpecific_Python_CLI.parse(__file__)
-    tf.do_common_tasks(tf.get_version_of_project())#codeunit-version should alsways be the same as project-version
+    tf.do_common_tasks(tf.get_version_of_project())#codeunit-version should always be the same as project-version
     get_data_from_submodule(codeunit_folder)
     generate_python_data_files(codeunit_folder)
 

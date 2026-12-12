@@ -6,8 +6,9 @@ from .CountryUtilities import CountryUtilities
 from .CultureUtilities import CultureUtilities
 from .CacheForCountries import CacheForCountries
 from .CacheForLanguages import CacheForLanguages
+from .TranslationFrameworkLanguageCodeUtilities import TranslationFrameworkLanguageCodeUtilities
 
-version = "1.0.13"
+version = "1.0.15"
 __version__ = version
 
 
@@ -15,12 +16,14 @@ class CountryInformationCore:
     __country_utilities: CountryUtilities
     __culture_utilities: CultureUtilities
     __cache_for_countries: CacheForCountries
+    __translation_framework_language_code_utilities: TranslationFrameworkLanguageCodeUtilities
 
     def __init__(self):
         self.__cache_for_countries = CacheForCountries()
         self.__cache_for_languages = CacheForLanguages()
         self.__country_utilities = CountryUtilities(self.__cache_for_countries)
         self.__culture_utilities = CultureUtilities(self.__cache_for_countries, self.__cache_for_languages)
+        self.__translation_framework_language_code_utilities = TranslationFrameworkLanguageCodeUtilities()
 
     @GeneralUtilities.check_arguments
     def get_all_countries(self) -> list[Country]:
@@ -29,6 +32,14 @@ class CountryInformationCore:
     @GeneralUtilities.check_arguments
     def get_all_languages(self) -> list[Language]:
         return self.__cache_for_languages.get_all_languages()
+
+    @GeneralUtilities.check_arguments
+    def get_angular_language_code(self, language: Language) -> str:
+        return self.__translation_framework_language_code_utilities.get_angular_language_code(language)
+
+    @GeneralUtilities.check_arguments
+    def get_flutter_language_code(self, language: Language) -> str:
+        return self.__translation_framework_language_code_utilities.get_flutter_language_code(language)
 
     @GeneralUtilities.check_arguments
     def get_all_common_culture_language_combinations(self) -> list[CulturedLanguage]:
