@@ -14,6 +14,10 @@ class TranslationFrameworkLanguageCodeUtilities:
         "fil": "fil",  # the iso639-1-code "tl" refers to Tagalog; Flutter uses "fil" for Filipino.
     }
 
+    __android_exceptions: dict[str, str] = {
+        "fil": "fil",  # the iso639-1-code "tl" refers to Tagalog; Android uses "fil" for Filipino.
+    }
+
     @GeneralUtilities.check_arguments
     def get_angular_language_code(self, language: Language) -> str:
         return self.__get_language_code(language, self.__angular_exceptions)
@@ -21,6 +25,10 @@ class TranslationFrameworkLanguageCodeUtilities:
     @GeneralUtilities.check_arguments
     def get_flutter_language_code(self, language: Language) -> str:
         return self.__get_language_code(language, self.__flutter_exceptions)
+
+    @GeneralUtilities.check_arguments
+    def get_android_language_code(self, language: Language) -> str:
+        return self.__get_language_code(language, self.__android_exceptions)
 
     @GeneralUtilities.check_arguments
     def __get_language_code(self, language: Language, exceptions: dict[str, str]) -> str:
