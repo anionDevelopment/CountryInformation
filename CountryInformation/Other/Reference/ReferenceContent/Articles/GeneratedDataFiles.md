@@ -40,7 +40,8 @@ Contains one line per language.
 | 2      | Language-code ([ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1)) | `de`     |
 | 3      | Language-code ([ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3)) | `deu`    |
 
-Hint: Some languages do not have an own ISO 639-1 code. For these languages the ISO 639-1 code of a related language is used. Examples:
+Hint: Some languages do not have an own ISO 639-1 code.
+For these languages the ISO 639-1 code of a related language is used. Examples:
 
 - `Filipino` (`fil`) uses `tl` (Tagalog).
 - `Swiss German` (`gsw`) and `Austro-Bavarian German` (`bar`) use `de`.

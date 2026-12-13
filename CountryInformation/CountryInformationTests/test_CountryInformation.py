@@ -213,6 +213,13 @@ class CountryInformation(unittest.TestCase):
     def __assert_no_duplicated_language_entries(self,all_languages:list[Language]):
         self.__assert_no_duplicates([x.abbreviation_iso639_3 for x in all_languages],"abbreviation_iso639_3")
 
+    def __assert_csv_files_have_lf_line_endings(self, folder: str) -> None:
+        # the generated files must be identical on every operating-system, so they must only contain LF as line-ending.
+        for file_name in sorted(os.listdir(folder)):
+            if file_name.endswith(".csv"):
+                with open(os.path.join(folder, file_name), "rb") as file:
+                    assert b"\r" not in file.read(), f"File \"{file_name}\" contains CR, but only LF is allowed as line-ending."
+
     def __create_zip_file(self, source_folder: str, folder_name_in_zip_file: str, zip_file: str) -> None:
         # entries are sorted and have a fixed timestamp so that the zip-file only changes when the content changes.
         fixed_timestamp = (1980, 1, 1, 0, 0, 0)
@@ -259,7 +266,7 @@ class CountryInformation(unittest.TestCase):
         common_culture_language_combinations_lines = [f"{common_culture_language_combination.get_abbreviation()}" for common_culture_language_combination in all_common_culture_language_combinations]
         GeneralUtilities.write_lines_to_file(common_culture_language_combinations_file, common_culture_language_combinations_lines)
 
-        languages_with_fallback_language_file = os.path.join(target_folder, "LanguagesWithFallbackLanguage.csv")  # usual fallback-language for translations in it-systems (i18n)
+        languages_with_fallback_language_file = os.path.join(target_folder, "LanguagesWithFallbackLanguage.csv")  # usual fallback-language for translations in IT-systems (i18n)
         GeneralUtilities.ensure_file_exists(languages_with_fallback_language_file)
         base_language: str = "en"
         languages_with_fallback_language_entries: set[str] = set()
@@ -277,6 +284,8 @@ class CountryInformation(unittest.TestCase):
         GeneralUtilities.ensure_file_exists(common_foreign_languages_in_countries_file)
         common_foreign_languages_in_countries_lines = [f"{language.abbreviation_iso639_3};{','.join([country.country_code for country in countries])}" for language, countries in ci.get_common_foreign_languages_in_countries().items()]
         GeneralUtilities.write_lines_to_file(common_foreign_languages_in_countries_file, common_foreign_languages_in_countries_lines)
+
+        self.__assert_csv_files_have_lf_line_endings(target_folder)
 
         artefacts_folder = GeneralUtilities.resolve_relative_path("../Other/Artifacts/Data", current_folder)
         GeneralUtilities.ensure_folder_exists_and_is_empty(artefacts_folder)

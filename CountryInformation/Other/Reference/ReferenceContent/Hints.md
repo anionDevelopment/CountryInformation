@@ -21,4 +21,4 @@ To create a release the following tools are also required:
 
 The recommended IDE for this codeunit is [Visual Studio Code](https://code.visualstudio.com/).
 
-It is recommended to enabled word-wrap.
+It is recommended to enable word-wrap.
