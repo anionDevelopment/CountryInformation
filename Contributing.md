@@ -3,7 +3,7 @@
 Thank you for your interest in contributing to this product!
 We welcome contributions from everyone.
 
-Contributions are accepted as pull-requests.
+Contributions are accepted as pull-request.
 Before you submit a pull-request, please read these guidelines carefully.
 
 ## Contributor License Agreement (CLA)
@@ -37,7 +37,7 @@ This is required for legal reasons because otherwise a product is not maintainab
 When adding new features, do not alter the existing project architecture.
 New code must follow the same style, structure, and patterns already established in the codebase.
 Look at existing features as the reference implementation and build analogously.
-If there is a file called HowToBuild.md for the code you changed then you must ensure that when your work is finished the project is buildable using the instructions in HowToBuild.md without generating any changes in the repository.
+If there is a file called HowToBuild.md for the code you changed then you must ensure that when your work is finished the project is buildable using the instruction in HowToBuild.md without generating any changes in the repository.
 
 #### Documentation
 

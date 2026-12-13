@@ -185,6 +185,58 @@ class CountryInformation(unittest.TestCase):
         with self.assertRaises(ValueError):
             ci.get_cultured_language_from_culture_code("de-XX")
 
+    def test_get_cultured_language_from_culture_code_with_bare_language_code_which_is_no_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        cultured_language = ci.get_cultured_language_from_culture_code("en")
+
+        # assert
+        assert cultured_language.get_display_name_in_english() == "English"
+        assert cultured_language.get_abbreviation() == "en"
+        assert not cultured_language.country_is_available()
+        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇺🇸"
+
+    def test_get_cultured_language_from_culture_code_with_lowercase_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        cultured_language = ci.get_cultured_language_from_culture_code("de-at")
+
+        # assert
+        assert cultured_language.get_abbreviation() == "de-AT"
+
+    def test_get_cultured_language_from_culture_code_with_unknown_language_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act/assert
+        with self.assertRaises(ValueError):
+            ci.get_cultured_language_from_culture_code("zz")
+
+    def test_get_cultured_language_from_culture_code_with_empty_culture_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act/assert
+        with self.assertRaises(ValueError):
+            ci.get_cultured_language_from_culture_code("")
+
+    def test_get_cultured_language_from_culture_code_with_empty_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act/assert
+        with self.assertRaises(ValueError):
+            ci.get_cultured_language_from_culture_code("de-")
+
     def test_get_cultured_language_via_dict_access(self) -> None:
 
         # arrange
@@ -227,6 +279,9 @@ class CountryInformation(unittest.TestCase):
             for file_name in sorted(os.listdir(source_folder)):
                 zip_entry = zipfile.ZipInfo(f"{folder_name_in_zip_file}/{file_name}", fixed_timestamp)
                 zip_entry.compress_type = zipfile.ZIP_DEFLATED
+                # by default python sets the creating operating-system of the current machine (0 on Windows, 3 on unix-like systems).
+                # It is fixed to unix (like in the container-based pipeline) so that the zip-file is identical on every operating-system.
+                zip_entry.create_system = 3
                 with open(os.path.join(source_folder, file_name), "rb") as source_file:
                     zip_file_object.writestr(zip_entry, source_file.read())
 

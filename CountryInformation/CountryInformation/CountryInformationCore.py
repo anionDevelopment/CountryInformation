@@ -9,7 +9,7 @@ from .CacheForLanguages import CacheForLanguages
 from .TranslationFrameworkLanguageCodeUtilities import TranslationFrameworkLanguageCodeUtilities
 from .CommonForeignLanguagesInCountriesUtilities import CommonForeignLanguagesInCountriesUtilities
 
-version = "1.0.18"
+version = "1.0.19"
 __version__ = version
 
 

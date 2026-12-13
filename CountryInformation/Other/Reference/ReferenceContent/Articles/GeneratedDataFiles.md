@@ -11,6 +11,8 @@ The test also copies them to `CountryInformation/Other/Artifacts/Data`.
 - Columns are separated by `;`.
 - No header-line.
 - Encoding: UTF-8.
+- Line-ending: LF (independent of the operating-system).
+- No line-break after the last line.
 
 ## Countries.csv
 
