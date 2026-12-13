@@ -99,6 +99,34 @@ class CountryInformation(unittest.TestCase):
         assert 0 < len(all_common_culture_language_combinations)
         # TODO add more assertions
 
+    def test_get_common_foreign_languages_in_countries_for_german(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        common_foreign_languages_in_countries = ci.get_common_foreign_languages_in_countries()
+
+        # assert
+        german = [language for language in common_foreign_languages_in_countries if language.abbreviation_iso639_3 == "deu"][0]
+        assert [country.country_code for country in common_foreign_languages_in_countries[german]] == ["AT", "CH"]
+
+    def test_get_common_foreign_languages_in_countries_contains_only_known_countries(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+        all_countries: list[Country] = ci.get_all_countries()
+
+        # act
+        common_foreign_languages_in_countries = ci.get_common_foreign_languages_in_countries()
+
+        # assert
+        assert 0 < len(common_foreign_languages_in_countries)
+        for countries in common_foreign_languages_in_countries.values():
+            assert 0 < len(countries)
+            for country in countries:
+                assert country in all_countries
+
     def test_get_cultured_language_from_culture_code_with_bare_language_code(self) -> None:
 
         # arrange
@@ -220,9 +248,9 @@ class CountryInformation(unittest.TestCase):
         GeneralUtilities.write_lines_to_file(languages_file, language_lines)
         self.__assert_no_duplicated_language_entries(all_languages)
 
-        framework_notations_of_languages_file = os.path.join(target_folder, "FrameworkNotationsOfLanguages.csv")  # columns: language;iso639-3-code;angular-notation;flutter-notation
+        framework_notations_of_languages_file = os.path.join(target_folder, "FrameworkNotationsOfLanguages.csv")  # columns: language;iso639-1-code;iso639-3-code;angular-notation;flutter-notation
         GeneralUtilities.ensure_file_exists(framework_notations_of_languages_file)
-        framework_notations_of_languages_lines = [f"{language.name_in_english};{language.abbreviation_iso639_3};{ci.get_angular_language_code(language)};{ci.get_flutter_language_code(language)}" for language in all_languages]
+        framework_notations_of_languages_lines = [f"{language.name_in_english};{language.abbreviation_iso639_1};{language.abbreviation_iso639_3};{ci.get_angular_language_code(language)};{ci.get_flutter_language_code(language)}" for language in all_languages]
         GeneralUtilities.write_lines_to_file(framework_notations_of_languages_file, framework_notations_of_languages_lines)
 
         all_common_culture_language_combinations = ci.get_all_common_culture_language_combinations()
@@ -244,6 +272,11 @@ class CountryInformation(unittest.TestCase):
             entry: str = f"{common_culture_language_combination.get_abbreviation()};{common_culture_language_combination.get_language().abbreviation_iso639_1}"
             languages_with_fallback_language_entries.add(entry)
         GeneralUtilities.write_lines_to_file(languages_with_fallback_language_file, sorted(languages_with_fallback_language_entries, key=lambda entry: entry))
+
+        common_foreign_languages_in_countries_file = os.path.join(target_folder, "CommonForeignLanguagesInCountries.csv")  # columns: iso639-3-code;comma-separated-list-of-iso3166-1-alpha-2-country-codes
+        GeneralUtilities.ensure_file_exists(common_foreign_languages_in_countries_file)
+        common_foreign_languages_in_countries_lines = [f"{language.abbreviation_iso639_3};{','.join([country.country_code for country in countries])}" for language, countries in ci.get_common_foreign_languages_in_countries().items()]
+        GeneralUtilities.write_lines_to_file(common_foreign_languages_in_countries_file, common_foreign_languages_in_countries_lines)
 
         artefacts_folder = GeneralUtilities.resolve_relative_path("../Other/Artifacts/Data", current_folder)
         GeneralUtilities.ensure_folder_exists_and_is_empty(artefacts_folder)

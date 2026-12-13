@@ -7,8 +7,9 @@ from .CultureUtilities import CultureUtilities
 from .CacheForCountries import CacheForCountries
 from .CacheForLanguages import CacheForLanguages
 from .TranslationFrameworkLanguageCodeUtilities import TranslationFrameworkLanguageCodeUtilities
+from .CommonForeignLanguagesInCountriesUtilities import CommonForeignLanguagesInCountriesUtilities
 
-version = "1.0.17"
+version = "1.0.18"
 __version__ = version
 
 
@@ -17,6 +18,7 @@ class CountryInformationCore:
     __culture_utilities: CultureUtilities
     __cache_for_countries: CacheForCountries
     __translation_framework_language_code_utilities: TranslationFrameworkLanguageCodeUtilities
+    __common_foreign_languages_in_countries_utilities: CommonForeignLanguagesInCountriesUtilities
 
     def __init__(self):
         self.__cache_for_countries = CacheForCountries()
@@ -24,6 +26,7 @@ class CountryInformationCore:
         self.__country_utilities = CountryUtilities(self.__cache_for_countries)
         self.__culture_utilities = CultureUtilities(self.__cache_for_countries, self.__cache_for_languages)
         self.__translation_framework_language_code_utilities = TranslationFrameworkLanguageCodeUtilities()
+        self.__common_foreign_languages_in_countries_utilities = CommonForeignLanguagesInCountriesUtilities(self.__cache_for_countries, self.__cache_for_languages)
 
     @GeneralUtilities.check_arguments
     def get_all_countries(self) -> list[Country]:
@@ -44,6 +47,12 @@ class CountryInformationCore:
     @GeneralUtilities.check_arguments
     def get_all_common_culture_language_combinations(self) -> list[CulturedLanguage]:
         return self.__country_utilities.get_all_common_culture_language_combinations()
+
+    @GeneralUtilities.check_arguments
+    def get_common_foreign_languages_in_countries(self) -> dict[Language, list[Country]]:
+        """Returns for certain languages the countries in which the language is commonly used and which are therefore
+        usually relevant as country-variant of that language (e.g. German -> [Austria, Switzerland])."""
+        return self.__common_foreign_languages_in_countries_utilities.get_common_foreign_languages_in_countries()
 
     @GeneralUtilities.check_arguments
     def get_cultured_language_from_culture_code(self, culture_code: str) -> CulturedLanguage:

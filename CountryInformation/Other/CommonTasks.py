@@ -26,6 +26,10 @@ def language_is_ignored(language_name:str) -> bool:
         return True#ignored because it is the same as Sotho
     return False
 
+def country_is_included(dataset) -> bool:
+    return dataset["independent"]  # only independent countries are part of the generated data (countries, languages and flags)
+
+
 @GeneralUtilities.check_arguments
 def generate_language_file(target_file: str, datasets) -> None:
     file_content = """# The content of this file is generated.
@@ -39,7 +43,7 @@ class LanguageData:
 """
     languages: set[tuple[str, str]] = set()
     for dataset in datasets:
-        if dataset["independent"]:
+        if country_is_included(dataset):
             for language_abbreviation, language_name in dataset["languages"].items():
                 if not language_is_ignored(language_name):
                     languages.add((language_abbreviation,language_name))
@@ -66,7 +70,7 @@ class CountryData:
 
 """
     for dataset in sorted(datasets, key=lambda dataset: dataset["name"]["common"]):
-        if dataset["independent"]:
+        if country_is_included(dataset):
             common_name_in_english: str = dataset["name"]["common"]
             assert_not_none(common_name_in_english)
             official_name_in_english: str = dataset["name"]["official"]
@@ -129,7 +133,7 @@ def get_data_from_submodule(codeunit_folder: str) -> None:
 def copy_flags_from_submodule(upstream_folder: str, target_folder: str, datasets) -> None:
     flags_target_folder = os.path.join(target_folder, "Flags")
     GeneralUtilities.ensure_folder_exists_and_is_empty(flags_target_folder)
-    for dataset in datasets:
+    for dataset in [dataset for dataset in datasets if country_is_included(dataset)]:
         file_name = f"{dataset['cca3'].lower()}.svg"  # file-name is the ISO 3166-1 alpha-3 country-code
         src_file = os.path.join(upstream_folder, "data", file_name)
         GeneralUtilities.assert_file_exists(src_file)
