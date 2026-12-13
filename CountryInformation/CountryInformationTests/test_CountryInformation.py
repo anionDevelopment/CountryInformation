@@ -185,6 +185,58 @@ class CountryInformation(unittest.TestCase):
         with self.assertRaises(ValueError):
             ci.get_cultured_language_from_culture_code("de-XX")
 
+    def test_get_cultured_language_from_culture_code_with_bare_language_code_which_is_no_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        cultured_language = ci.get_cultured_language_from_culture_code("en")
+
+        # assert
+        assert cultured_language.get_display_name_in_english() == "English"
+        assert cultured_language.get_abbreviation() == "en"
+        assert not cultured_language.country_is_available()
+        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇺🇸"
+
+    def test_get_cultured_language_from_culture_code_with_lowercase_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        cultured_language = ci.get_cultured_language_from_culture_code("de-at")
+
+        # assert
+        assert cultured_language.get_abbreviation() == "de-AT"
+
+    def test_get_cultured_language_from_culture_code_with_unknown_language_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act/assert
+        with self.assertRaises(ValueError):
+            ci.get_cultured_language_from_culture_code("zz")
+
+    def test_get_cultured_language_from_culture_code_with_empty_culture_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act/assert
+        with self.assertRaises(ValueError):
+            ci.get_cultured_language_from_culture_code("")
+
+    def test_get_cultured_language_from_culture_code_with_empty_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act/assert
+        with self.assertRaises(ValueError):
+            ci.get_cultured_language_from_culture_code("de-")
+
     def test_get_cultured_language_via_dict_access(self) -> None:
 
         # arrange
@@ -213,6 +265,13 @@ class CountryInformation(unittest.TestCase):
     def __assert_no_duplicated_language_entries(self,all_languages:list[Language]):
         self.__assert_no_duplicates([x.abbreviation_iso639_3 for x in all_languages],"abbreviation_iso639_3")
 
+    def __assert_csv_files_have_lf_line_endings(self, folder: str) -> None:
+        # the generated files must be identical on every operating-system, so they must only contain LF as line-ending.
+        for file_name in sorted(os.listdir(folder)):
+            if file_name.endswith(".csv"):
+                with open(os.path.join(folder, file_name), "rb") as file:
+                    assert b"\r" not in file.read(), f"File \"{file_name}\" contains CR, but only LF is allowed as line-ending."
+
     def __create_zip_file(self, source_folder: str, folder_name_in_zip_file: str, zip_file: str) -> None:
         # entries are sorted and have a fixed timestamp so that the zip-file only changes when the content changes.
         fixed_timestamp = (1980, 1, 1, 0, 0, 0)
@@ -220,6 +279,9 @@ class CountryInformation(unittest.TestCase):
             for file_name in sorted(os.listdir(source_folder)):
                 zip_entry = zipfile.ZipInfo(f"{folder_name_in_zip_file}/{file_name}", fixed_timestamp)
                 zip_entry.compress_type = zipfile.ZIP_DEFLATED
+                # by default python sets the creating operating-system of the current machine (0 on Windows, 3 on unix-like systems).
+                # It is fixed to unix (like in the container-based pipeline) so that the zip-file is identical on every operating-system.
+                zip_entry.create_system = 3
                 with open(os.path.join(source_folder, file_name), "rb") as source_file:
                     zip_file_object.writestr(zip_entry, source_file.read())
 
@@ -259,7 +321,7 @@ class CountryInformation(unittest.TestCase):
         common_culture_language_combinations_lines = [f"{common_culture_language_combination.get_abbreviation()}" for common_culture_language_combination in all_common_culture_language_combinations]
         GeneralUtilities.write_lines_to_file(common_culture_language_combinations_file, common_culture_language_combinations_lines)
 
-        languages_with_fallback_language_file = os.path.join(target_folder, "LanguagesWithFallbackLanguage.csv")  # usual fallback-language for translations in it-systems (i18n)
+        languages_with_fallback_language_file = os.path.join(target_folder, "LanguagesWithFallbackLanguage.csv")  # usual fallback-language for translations in IT-systems (i18n)
         GeneralUtilities.ensure_file_exists(languages_with_fallback_language_file)
         base_language: str = "en"
         languages_with_fallback_language_entries: set[str] = set()
@@ -277,6 +339,8 @@ class CountryInformation(unittest.TestCase):
         GeneralUtilities.ensure_file_exists(common_foreign_languages_in_countries_file)
         common_foreign_languages_in_countries_lines = [f"{language.abbreviation_iso639_3};{','.join([country.country_code for country in countries])}" for language, countries in ci.get_common_foreign_languages_in_countries().items()]
         GeneralUtilities.write_lines_to_file(common_foreign_languages_in_countries_file, common_foreign_languages_in_countries_lines)
+
+        self.__assert_csv_files_have_lf_line_endings(target_folder)
 
         artefacts_folder = GeneralUtilities.resolve_relative_path("../Other/Artifacts/Data", current_folder)
         GeneralUtilities.ensure_folder_exists_and_is_empty(artefacts_folder)

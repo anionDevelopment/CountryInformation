@@ -2,6 +2,7 @@ from .Language import Language
 
 
 class Country:
+    """An independent country. Two countries are equal if their common names in English are equal."""
     common_name_in_english: str
     official_name_in_english: str
     country_code: str

@@ -31,7 +31,7 @@ class CultureUtilities:
             country = self.__get_country_by_country_code(country_code)
             return CulturedLanguage(language, country, True)
         else:
-            default_country = self.__get_country_by_country_code(language_code.upper())
+            default_country = self.__try_get_country_by_country_code(language_code.upper())
             return CulturedLanguage(language, default_country, False)
 
     @GeneralUtilities.check_arguments
@@ -40,7 +40,15 @@ class CultureUtilities:
         return self.get_cultured_language_from_culture_code(culture_code)
 
     def __get_country_by_country_code(self, country_code: str) -> Country:
+        country = self.__try_get_country_by_country_code(country_code)
+        if country is None:
+            raise ValueError(f"No country found with country-code \"{country_code}\".")
+        return country
+
+    def __try_get_country_by_country_code(self, country_code: str) -> Country:
+        """Returns the country with the given ISO-3166-1-alpha-2-code or None if there is no such country.
+        Used for bare language-codes, because most language-codes (e.g. "en", "ja", "zh") are not the code of a country."""
         for country in self.__cache_for_countries.get_all_countries():
             if country.country_code == country_code:
                 return country
-        raise ValueError(f"No country found with country-code \"{country_code}\".")
+        return None

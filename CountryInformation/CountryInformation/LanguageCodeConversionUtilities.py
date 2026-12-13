@@ -4,6 +4,7 @@ from ScriptCollection.GeneralUtilities import GeneralUtilities
 class LanguageCodeConversionUtilities:
     @GeneralUtilities.check_arguments
     def get_iso639_1_code_from_iso639_3(self,  iso639_3_code: str) -> str:
+        """Returns the ISO-639-1-code for an ISO-639-3-code. Raises a KeyError if the code is not supported, see iso639_3_code_is_supported."""
         return self.__iso639_3_to_1[iso639_3_code]
 
     def iso639_3_code_is_supported(self, iso639_3_code: str):
@@ -27,7 +28,7 @@ class LanguageCodeConversionUtilities:
         "bak": "ba",
         "bam": "bm",
         "baq": "eu",
-        "bar": "de",  # because in fact you want to have de-AT as culture for austria. but the problem is that "bar" does not have an iso-639-1-code.
+        "bar": "de",  # because in fact you want to have de-AT as culture for Austria. But the problem is that "bar" does not have an iso-639-1-code.
         "bel": "be",
         "ben": "bn",
         "bih": "bh",
@@ -63,7 +64,7 @@ class LanguageCodeConversionUtilities:
         "fao": "fo",
         "fas": "fa",
         "fij": "fj",
-        "fil": "tl",  # because in fact you want to have tl-PH as culture for the philippines. but the problem is that "fil" does not have an iso-639-1-code.
+        "fil": "tl",  # because in fact you want to have tl-PH as culture for the Philippines. But the problem is that "fil" does not have an iso-639-1-code.
         "fin": "fi",
         "fra": "fr",
         "fre": "fr",
@@ -78,7 +79,7 @@ class LanguageCodeConversionUtilities:
         "gre": "el",
         "grn": "gn",
         "guj": "gu",
-        "gsw": "de",  # because in fact you want to have de-CH as culture for switzerland. but the problem is that "gsw" does not have an iso-639-1-code.
+        "gsw": "de",  # because in fact you want to have de-CH as culture for Switzerland. But the problem is that "gsw" does not have an iso-639-1-code.
         "hat": "ht",
         "hau": "ha",
         "heb": "he",
@@ -159,7 +160,7 @@ class LanguageCodeConversionUtilities:
         "pli": "pi",
         "pol": "pl",
         "por": "pt",
-        "prs": "fa",  # because in fact you want to have fa-AF as culture for afghanistan. but the problem is that "prs" does not have an iso-639-1-code.
+        "prs": "fa",  # because in fact you want to have fa-AF as culture for Afghanistan. But the problem is that "prs" does not have an iso-639-1-code.
         "pus": "ps",
         "que": "qu",
         "roh": "rm",

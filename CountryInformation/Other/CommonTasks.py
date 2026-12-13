@@ -3,6 +3,7 @@ import json
 import shutil
 from pathlib import Path
 from ScriptCollection.GeneralUtilities import GeneralUtilities
+from ScriptCollection.ScriptCollectionCore import ScriptCollectionCore
 from ScriptCollection.TFCPS.Python.TFCPS_CodeUnitSpecific_Python import TFCPS_CodeUnitSpecific_Python_Functions,TFCPS_CodeUnitSpecific_Python_CLI
 
 
@@ -21,7 +22,7 @@ def format_json_file(json_file: str) -> None:
 @GeneralUtilities.check_arguments
 def language_is_ignored(language_name:str) -> bool:
     if language_name=="Moldavian":
-        return True#ignored because it has the same language-code as romanian so it would result in non-unique ISO639-abbreviations
+        return True#ignored because it has the same language-code as Romanian so it would result in non-unique ISO639-abbreviations
     if language_name=="Southern Sotho":
         return True#ignored because it is the same as Sotho
     return False
@@ -92,7 +93,7 @@ class CountryData:
 @GeneralUtilities.check_arguments
 def item_is_ignored(data)->bool:
     if data["name"]["common"]=="Moldova":
-        return True#ignored because it has the same language-code as romanian so it would result in non-unique ISO639-abbreviations
+        return True#ignored because it has the same language-code as Romanian so it would result in non-unique ISO639-abbreviations
     return False
 
 @GeneralUtilities.check_arguments
@@ -116,7 +117,7 @@ def generate_python_data_files(codeunit_folder: str) -> None:
 
 @GeneralUtilities.check_arguments
 def get_data_from_submodule(codeunit_folder: str) -> None:
-    # it is ok to do that in this script and not in UpdateDependencies.py because after updating the submodule the codeunits will bebuilded and then this will be executed anyway. And without an updated submodule this function does not cause any change.
+    # it is ok to do that in this script and not in UpdateDependencies.py because after updating the submodule the codeunits will be built and then this will be executed anyway. And without an updated submodule this function does not cause any change.
     repository_folder = GeneralUtilities.resolve_relative_path("..", codeunit_folder)
     upstream_folder = GeneralUtilities.resolve_relative_path("Other/Resources/Submodules/countries", repository_folder)
     target_folder = GeneralUtilities.resolve_relative_path("./Other/Resources/RawData", codeunit_folder)
@@ -133,11 +134,15 @@ def get_data_from_submodule(codeunit_folder: str) -> None:
 def copy_flags_from_submodule(upstream_folder: str, target_folder: str, datasets) -> None:
     flags_target_folder = os.path.join(target_folder, "Flags")
     GeneralUtilities.ensure_folder_exists_and_is_empty(flags_target_folder)
+    sc = ScriptCollectionCore()
     for dataset in [dataset for dataset in datasets if country_is_included(dataset)]:
         file_name = f"{dataset['cca3'].lower()}.svg"  # file-name is the ISO 3166-1 alpha-3 country-code
         src_file = os.path.join(upstream_folder, "data", file_name)
         GeneralUtilities.assert_file_exists(src_file)
-        shutil.copyfile(src_file, os.path.join(flags_target_folder, file_name))
+        target_file = os.path.join(flags_target_folder, file_name)
+        shutil.copyfile(src_file, target_file)
+        # Some upstream-files use CRLF. Normalizing them to LF makes the files (and therefore Flags.zip) independent of the git-line-ending-configuration of the machine.
+        sc.normalize_invisible_characters(target_file)
  
 def common_tasks():
     file = str(Path(__file__).absolute())
