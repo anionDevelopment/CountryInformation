@@ -1,207 +1,147 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" version="1.1" class="marks" width="875" height="447" viewBox="0 0 875 447">
-  <ns0:rect width="875" height="447" fill="white" />
-  <ns0:g fill="none" stroke-miterlimit="10" transform="translate(67,10)">
-    <ns0:g class="mark-group role-frame root" role="graphics-object" aria-roledescription="group mark container">
-      <ns0:g transform="translate(0,0)">
-        <ns0:path class="background" aria-hidden="true" d="M0.5,0.5h800v400h-800Z" stroke="#ddd" />
-        <ns0:g>
-          <ns0:g class="mark-group role-axis" aria-hidden="true">
-            <ns0:g transform="translate(0.5,400.5)">
-              <ns0:path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
-              <ns0:g>
-                <ns0:g class="mark-rule role-axis-grid" pointer-events="none">
-                  <ns0:line transform="translate(13,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(40,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(67,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(94,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(121,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(148,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(175,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(203,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(230,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(257,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(284,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(311,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(338,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(365,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(392,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(419,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(446,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(473,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(500,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(527,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(554,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(581,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(608,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(635,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(663,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(690,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(717,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(744,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(771,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(798,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
-                </ns0:g>
-              </ns0:g>
-              <ns0:path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
-            </ns0:g>
-          </ns0:g>
-          <ns0:g class="mark-group role-axis" aria-hidden="true">
-            <ns0:g transform="translate(0.5,0.5)">
-              <ns0:path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
-              <ns0:g>
-                <ns0:g class="mark-rule role-axis-grid" pointer-events="none">
-                  <ns0:line transform="translate(0,400)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,367)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,333)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,300)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,267)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,233)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,200)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,167)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,133)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,100)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,67)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,33)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,0)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
-                </ns0:g>
-              </ns0:g>
-              <ns0:path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
-            </ns0:g>
-          </ns0:g>
-          <ns0:g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="X-axis titled 'Date' for a time scale with values from Wednesday, 24 December 2025, 2:39:02 PM to Sunday, 19 July 2026, 1:33:30 PM">
-            <ns0:g transform="translate(0.5,400.5)">
-              <ns0:path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
-              <ns0:g>
-                <ns0:g class="mark-rule role-axis-tick" pointer-events="none">
-                  <ns0:line transform="translate(13,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(40,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(67,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(94,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(121,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(148,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(175,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(203,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(230,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(257,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(284,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(311,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(338,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(365,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(392,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(419,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(446,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(473,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(500,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(527,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(554,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(581,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(608,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(635,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(663,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(690,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(717,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(744,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(771,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(798,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
-                </ns0:g>
-                <ns0:g class="mark-text role-axis-label" pointer-events="none">
-                  <ns0:text text-anchor="middle" transform="translate(13.102630140773927,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Dec 28</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(40.16171921855248,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Jan 04</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(67.22080829633103,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Jan 11</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(94.27989737410958,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Jan 18</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(121.33898645188812,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Jan 25</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(148.3980755296667,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">February</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(175.45716460744524,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Feb 08</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(202.51625368522377,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Feb 15</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(229.57534276300234,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Feb 22</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(256.6344318407809,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">March</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(283.69352091855944,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Mar 08</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(310.752609996338,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Mar 15</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(337.8116990741165,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Mar 22</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(364.8707881518951,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Mar 29</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(391.92987722967365,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Apr 05</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(418.98896630745213,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Apr 12</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(446.0480553852308,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Apr 19</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(473.10714446300926,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Apr 26</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(500.1662335407878,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">May 03</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(527.2253226185665,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">May 10</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(554.2844116963449,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">May 17</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(581.3435007741235,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">May 24</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(608.402589851902,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">May 31</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(635.4616789296806,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Jun 07</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(662.5207680074592,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Jun 14</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(689.5798570852377,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Jun 21</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(716.6389461630163,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Jun 28</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(743.6980352407949,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Jul 05</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(770.7571243185733,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">Jul 12</ns0:text>
-                  <ns0:text text-anchor="middle" transform="translate(797.8162133963518,15)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">Jul 19</ns0:text>
-                </ns0:g>
-                <ns0:g class="mark-rule role-axis-domain" pointer-events="none">
-                  <ns0:line transform="translate(0,0)" x2="800" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                </ns0:g>
-                <ns0:g class="mark-text role-axis-title" pointer-events="none">
-                  <ns0:text text-anchor="middle" transform="translate(400,30)" font-family="sans-serif" font-size="11px" font-weight="bold" fill="#000" opacity="1">Date</ns0:text>
-                </ns0:g>
-              </ns0:g>
-              <ns0:path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
-            </ns0:g>
-          </ns0:g>
-          <ns0:g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="Y-axis titled 'Lines of Code' for a linear scale with values from 0 to 2,400">
-            <ns0:g transform="translate(0.5,0.5)">
-              <ns0:path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
-              <ns0:g>
-                <ns0:g class="mark-rule role-axis-tick" pointer-events="none">
-                  <ns0:line transform="translate(0,400)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,367)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,333)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,300)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,267)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,233)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,200)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,167)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,133)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,100)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,67)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,33)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                  <ns0:line transform="translate(0,0)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
-                </ns0:g>
-                <ns0:g class="mark-text role-axis-label" pointer-events="none">
-                  <ns0:text text-anchor="end" transform="translate(-7,403)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">0</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,369.66666666666663)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">200</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,336.33333333333337)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">400</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,303)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">600</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,269.6666666666667)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">800</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,236.33333333333331)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,000</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,203)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,200</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,169.66666666666666)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,400</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,136.33333333333334)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,600</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,103)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,800</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,69.66666666666666)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2,000</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,36.33333333333335)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2,200</ns0:text>
-                  <ns0:text text-anchor="end" transform="translate(-7,3)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2,400</ns0:text>
-                </ns0:g>
-                <ns0:g class="mark-rule role-axis-domain" pointer-events="none">
-                  <ns0:line transform="translate(0,400)" x2="0" y2="-400" stroke="#888" stroke-width="1" opacity="1" />
-                </ns0:g>
-                <ns0:g class="mark-text role-axis-title" pointer-events="none">
-                  <ns0:text text-anchor="middle" transform="translate(-51,200) rotate(-90) translate(0,-2)" font-family="sans-serif" font-size="11px" font-weight="bold" fill="#000" opacity="1">Lines of Code</ns0:text>
-                </ns0:g>
-              </ns0:g>
-              <ns0:path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
-            </ns0:g>
-          </ns0:g>
-          <ns0:g class="mark-line role-mark layer_0_marks" role="graphics-object" aria-roledescription="line mark container">
-            <ns0:path aria-label="Date: Dec 24, 2025; Lines of Code: 2266; Version: v1.0.11; LinesOfCode: 2266; Timestamp: Dec 24, 2025" role="graphics-symbol" aria-roledescription="line mark" d="M0,22.333L447.361,22.333L800,19.5" stroke="#4c78a8" stroke-width="2" />
-          </ns0:g>
-          <ns0:g class="mark-symbol role-mark layer_1_marks" role="graphics-object" aria-roledescription="symbol mark container">
-            <ns0:path aria-label="Date: Dec 24, 2025; Lines of Code: 2266; Version: v1.0.11; LinesOfCode: 2266; Timestamp: Dec 24, 2025" role="graphics-symbol" aria-roledescription="point" transform="translate(0,22.333333333333314)" d="M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0" fill="#4c78a8" stroke-width="2" opacity="1" />
-            <ns0:path aria-label="Date: Apr 19, 2026; Lines of Code: 2266; Version: v1.0.12; LinesOfCode: 2266; Timestamp: Apr 19, 2026" role="graphics-symbol" aria-roledescription="point" transform="translate(447.36060911584383,22.333333333333314)" d="M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0" fill="#4c78a8" stroke-width="2" opacity="1" />
-            <ns0:path aria-label="Date: Jul 19, 2026; Lines of Code: 2283; Version: v1.0.13; LinesOfCode: 2283; Timestamp: Jul 19, 2026" role="graphics-symbol" aria-roledescription="point" transform="translate(800,19.499999999999986)" d="M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0" fill="#4c78a8" stroke-width="2" opacity="1" />
-          </ns0:g>
-        </ns0:g>
-        <ns0:path class="foreground" aria-hidden="true" d="" display="none" />
-      </ns0:g>
-    </ns0:g>
-  </ns0:g>
-</ns0:svg>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" class="marks" width="939" height="586" viewBox="0 0 939 586">
+  <rect width="939" height="586" fill="white" />
+  <g fill="none" stroke-miterlimit="4" transform="translate(130,10)">
+    <g class="mark-group role-frame root" role="graphics-object" aria-roledescription="group mark container">
+      <g transform="translate(0,0)">
+        <path class="background" aria-hidden="true" d="M0.5,0.5h800v400h-800Z" stroke="#ddd" />
+        <g>
+          <g class="mark-group role-axis" aria-hidden="true">
+            <g transform="translate(0.5,400.5)">
+              <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+              <g>
+                <g class="mark-rule role-axis-grid" pointer-events="none">
+                  <line transform="translate(17,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(87,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(150,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(220,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(288,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(358,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(426,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(497,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(567,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(635,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(705,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(773,-400)" x2="0" y2="400" stroke="#ddd" stroke-width="1" opacity="1" />
+                </g>
+              </g>
+              <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+            </g>
+          </g>
+          <g class="mark-group role-axis" aria-hidden="true">
+            <g transform="translate(0.5,0.5)">
+              <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+              <g>
+                <g class="mark-rule role-axis-grid" pointer-events="none">
+                  <line transform="translate(0,400)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,343)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,286)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,229)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,171)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,114)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,57)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,0)" x2="800" y2="0" stroke="#ddd" stroke-width="1" opacity="1" />
+                </g>
+              </g>
+              <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+            </g>
+          </g>
+          <g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="X-axis titled 'Date' for a utc scale with values from 2025-12-24 14:39:02 (UTC) to 2026-12-13 01:32:24 (UTC)">
+            <g transform="translate(0.5,400.5)">
+              <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+              <g>
+                <g class="mark-rule role-axis-tick" pointer-events="none">
+                  <line transform="translate(17,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(87,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(150,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(220,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(288,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(358,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(426,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(497,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(567,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(635,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(705,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(773,0)" x2="0" y2="5" stroke="#888" stroke-width="1" opacity="1" />
+                </g>
+                <g class="mark-text role-axis-label" pointer-events="none">
+                  <text text-anchor="end" transform="translate(16.725380719004225,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2026-01-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(86.89015227450344,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-02-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(150.26478464721237,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-03-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(220.4295562027116,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-04-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(288.330948030614,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2026-05-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(358.49571958611324,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-06-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(426.3971114140157,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-07-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(496.5618829695149,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-08-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(566.726654525014,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2026-09-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(634.6280463529165,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-10-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(704.7928179084158,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-11-01 00:00:00 (UTC)</text>
+                  <text text-anchor="end" transform="translate(772.6942097363183,7) rotate(315) translate(0,8)" font-family="sans-serif" font-size="10px" fill="#000" opacity="0">2026-12-01 00:00:00 (UTC)</text>
+                </g>
+                <g class="mark-rule role-axis-domain" pointer-events="none">
+                  <line transform="translate(0,0)" x2="800" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                </g>
+                <g class="mark-text role-axis-title" pointer-events="none">
+                  <text text-anchor="middle" transform="translate(400,168.49242404917504)" font-family="sans-serif" font-size="11px" font-weight="bold" fill="#000" opacity="1">Date</text>
+                </g>
+              </g>
+              <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+            </g>
+          </g>
+          <g class="mark-group role-axis" role="graphics-symbol" aria-roledescription="axis" aria-label="Y-axis titled 'Lines of Code' for a linear scale with values from 0 to 3,500">
+            <g transform="translate(0.5,0.5)">
+              <path class="background" aria-hidden="true" d="M0,0h0v0h0Z" pointer-events="none" />
+              <g>
+                <g class="mark-rule role-axis-tick" pointer-events="none">
+                  <line transform="translate(0,400)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,343)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,286)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,229)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,171)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,114)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,57)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                  <line transform="translate(0,0)" x2="-5" y2="0" stroke="#888" stroke-width="1" opacity="1" />
+                </g>
+                <g class="mark-text role-axis-label" pointer-events="none">
+                  <text text-anchor="end" transform="translate(-7,403)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">0</text>
+                  <text text-anchor="end" transform="translate(-7,345.8571428571429)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">500</text>
+                  <text text-anchor="end" transform="translate(-7,288.7142857142857)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,000</text>
+                  <text text-anchor="end" transform="translate(-7,231.57142857142856)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">1,500</text>
+                  <text text-anchor="end" transform="translate(-7,174.42857142857144)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2,000</text>
+                  <text text-anchor="end" transform="translate(-7,117.28571428571428)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">2,500</text>
+                  <text text-anchor="end" transform="translate(-7,60.14285714285716)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">3,000</text>
+                  <text text-anchor="end" transform="translate(-7,3)" font-family="sans-serif" font-size="10px" fill="#000" opacity="1">3,500</text>
+                </g>
+                <g class="mark-rule role-axis-domain" pointer-events="none">
+                  <line transform="translate(0,400)" x2="0" y2="-400" stroke="#888" stroke-width="1" opacity="1" />
+                </g>
+                <g class="mark-text role-axis-title" pointer-events="none">
+                  <text text-anchor="middle" transform="translate(-51,200) rotate(-90) translate(0,-2)" font-family="sans-serif" font-size="11px" font-weight="bold" fill="#000" opacity="1">Lines of Code</text>
+                </g>
+              </g>
+              <path class="foreground" aria-hidden="true" d="" pointer-events="none" display="none" />
+            </g>
+          </g>
+          <g class="mark-line role-mark layer_0_marks" role="graphics-object" aria-roledescription="line mark container">
+            <path aria-label="Date: 2025-12-24 14:39:02 (UTC); Lines of Code: 2266; Version: v1.0.11" role="graphics-symbol" aria-roledescription="line mark" d="M0,141.029L261.939,141.029L468.417,139.086L800,35.2" stroke="#4c78a8" stroke-width="2" />
+          </g>
+          <g class="mark-symbol role-mark layer_1_marks" role="graphics-object" aria-roledescription="symbol mark container">
+            <path aria-label="Date: 2025-12-24 14:39:02 (UTC); Lines of Code: 2266; Version: v1.0.11" role="graphics-symbol" aria-roledescription="point" transform="translate(0,141.0285714285714)" d="M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0" fill="#4c78a8" stroke-width="2" opacity="1">
+              <title>Date: 2025-12-24 14:39:02 (UTC); Lines of Code: 2266; Version: v1.0.11</title>
+            </path>
+            <path aria-label="Date: 2026-04-19 08:08:57 (UTC); Lines of Code: 2266; Version: v1.0.12" role="graphics-symbol" aria-roledescription="point" transform="translate(261.9389187423756,141.0285714285714)" d="M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0" fill="#4c78a8" stroke-width="2" opacity="1">
+              <title>Date: 2026-04-19 08:08:57 (UTC); Lines of Code: 2266; Version: v1.0.12</title>
+            </path>
+            <path aria-label="Date: 2026-07-19 13:33:30 (UTC); Lines of Code: 2283; Version: v1.0.13" role="graphics-symbol" aria-roledescription="point" transform="translate(468.4165988777016,139.0857142857143)" d="M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0" fill="#4c78a8" stroke-width="2" opacity="1">
+              <title>Date: 2026-07-19 13:33:30 (UTC); Lines of Code: 2283; Version: v1.0.13</title>
+            </path>
+            <path aria-label="Date: 2026-12-13 01:32:24 (UTC); Lines of Code: 3192; Version: v1.0.17" role="graphics-symbol" aria-roledescription="point" transform="translate(800,35.19999999999999)" d="M2.739,0A2.739,2.739,0,1,1,-2.739,0A2.739,2.739,0,1,1,2.739,0" fill="#4c78a8" stroke-width="2" opacity="1">
+              <title>Date: 2026-12-13 01:32:24 (UTC); Lines of Code: 3192; Version: v1.0.17</title>
+            </path>
+          </g>
+        </g>
+        <path class="foreground" aria-hidden="true" d="" display="none" />
+      </g>
+    </g>
+  </g>
+</svg>
