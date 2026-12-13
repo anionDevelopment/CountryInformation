@@ -39,6 +39,7 @@ Further functions:
 - `get_all_countries()`: All countries.
 - `get_all_languages()`: All languages.
 - `get_flutter_language_code(language)`: Language-code for Flutter.
+- `get_android_language_code(language)`: Language-code for Android.
 - `get_common_foreign_languages_in_countries()`: Countries in which certain languages are commonly used (for example German: Austria, Switzerland).
 
 Unknown language- or country-codes raise a `ValueError`.

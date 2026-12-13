@@ -9,7 +9,7 @@ from .CacheForLanguages import CacheForLanguages
 from .TranslationFrameworkLanguageCodeUtilities import TranslationFrameworkLanguageCodeUtilities
 from .CommonForeignLanguagesInCountriesUtilities import CommonForeignLanguagesInCountriesUtilities
 
-version = "1.0.19"
+version = "1.0.20"
 __version__ = version
 
 
@@ -50,6 +50,12 @@ class CountryInformationCore:
     def get_flutter_language_code(self, language: Language) -> str:
         """Returns the language-code which Flutter expects for the given language (usually the ISO-639-1-code, e.g. "fil" instead of "tl" for Filipino)."""
         return self.__translation_framework_language_code_utilities.get_flutter_language_code(language)
+
+    @GeneralUtilities.check_arguments
+    def get_android_language_code(self, language: Language) -> str:
+        """Returns the language-code which Android expects for the given language in the resource-qualifiers and locales (usually the ISO-639-1-code, e.g. "fil" instead of "tl" for Filipino).
+        The withdrawn codes which Android uses in the names of resource-folders (e.g. "iw" for Hebrew) are not considered here because they are only a detail of the folder-names."""
+        return self.__translation_framework_language_code_utilities.get_android_language_code(language)
 
     @GeneralUtilities.check_arguments
     def get_all_common_culture_language_combinations(self) -> list[CulturedLanguage]:

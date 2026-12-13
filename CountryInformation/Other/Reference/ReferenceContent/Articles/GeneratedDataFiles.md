@@ -18,13 +18,14 @@ The test also copies them to `CountryInformation/Other/Artifacts/Data`.
 
 Contains one line per country.
 
-| Column | Content                                                                               | Example                       |
-| ------ | ------------------------------------------------------------------------------------- | ----------------------------- |
-| 1      | Common name in English                                                                | `Germany`                     |
-| 2      | Country-code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)) | `DE`                          |
-| 3      | Official name in English                                                              | `Federal Republic of Germany` |
-| 4      | Country-code ([ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3)) | `DEU`                         |
-| 5      | Flag-emoji                                                                            | `🇩🇪`                          |
+| Column | Content                                                                                            | Example                       |
+| ------ | -------------------------------------------------------------------------------------------------- | ----------------------------- |
+| 1      | Common name in English                                                                             | `Germany`                     |
+| 2      | Country-code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2))              | `DE`                          |
+| 3      | Official name in English                                                                           | `Federal Republic of Germany` |
+| 4      | Country-code ([ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3))              | `DEU`                         |
+| 5      | Flag-emoji                                                                                         | `🇩🇪`                          |
+| 6      | Language-code used by [Android](https://developer.android.com/guide/topics/resources/localization) | `fil`                         |
 
 ## Flags.zip
 
@@ -60,9 +61,11 @@ Contains one line per language with the language-code which is used by translati
 | 3      | Language-code (ISO 639-3)                                                                                                | `fil`      |
 | 4      | Language-code used by [Angular](https://angular.dev/guide/i18n)                                                          | `fil`      |
 | 5      | Language-code used by [Flutter](https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization) | `fil`      |
+| 6      | Language-code used by [Android](https://developer.android.com/guide/topics/resources/localization)                       | `fil`      |
 
-The Angular- and Flutter-notation is usually the ISO 639-1 code.
+The Angular-, Flutter- and Android-notation is usually the ISO 639-1 code.
 Exception: Filipino uses `fil` because the ISO 639-1 code `tl` refers to Tagalog.
+The withdrawn codes which Android uses in the names of resource-folders (for example `iw` for Hebrew) are not contained in the Android-notation.
 
 ## CommonCultureLanguageCombinations.csv
 
