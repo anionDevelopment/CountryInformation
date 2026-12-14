@@ -31,6 +31,34 @@ def country_is_included(dataset) -> bool:
     return dataset["independent"]  # only independent countries are part of the generated data (countries, languages and flags)
 
 
+# Some languages of the upstream-data are regional variants which do not have an own ISO-639-1-code (e.g. "bar" (Austro-Bavarian German)).
+# In the generated data they are replaced by the language which they are a variant of, so that every ISO-639-1-code belongs to exactly one
+# language and the culture of the country is still available (e.g. "de-AT" for Austria).
+regional_variants_replaced_by_their_language: dict[str, str] = {
+    "bar": "deu",  # Austro-Bavarian German -> German (de-AT)
+    "gsw": "deu",  # Swiss German -> German (de-CH)
+    "prs": "fas",  # Dari -> Persian (fa-AF)
+}
+
+# Widely spoken languages which are not contained in the upstream-data because they are not an official language on national level.
+# They are added to the languages (key: iso639-3-code; value: name in English), but they are not assigned to any country.
+additional_languages: dict[str, str] = {
+    "guj": "Gujarati",
+    "hau": "Hausa",
+    "jav": "Javanese",
+    "kan": "Kannada",
+    "kur": "Kurdish",
+    "mar": "Marathi",
+    "pan": "Punjabi",
+    "sun": "Sundanese",
+    "tel": "Telugu",
+}
+
+
+def get_effective_iso639_3_code(iso639_3_code: str) -> str:
+    return regional_variants_replaced_by_their_language.get(iso639_3_code, iso639_3_code)
+
+
 @GeneralUtilities.check_arguments
 def generate_language_file(target_file: str, datasets) -> None:
     file_content = """# The content of this file is generated.
@@ -46,8 +74,13 @@ class LanguageData:
     for dataset in datasets:
         if country_is_included(dataset):
             for language_abbreviation, language_name in dataset["languages"].items():
-                if not language_is_ignored(language_name):
+                if not language_is_ignored(language_name) and language_abbreviation not in regional_variants_replaced_by_their_language:
                     languages.add((language_abbreviation,language_name))
+    for additional_language_abbreviation, additional_language_name in additional_languages.items():
+        if not any(language[0] == additional_language_abbreviation for language in languages):  # if the upstream-data contain the language in the future then the upstream-entry is used
+            languages.add((additional_language_abbreviation, additional_language_name))
+    for replacing_language in set(regional_variants_replaced_by_their_language.values()):
+        GeneralUtilities.assert_condition(any(language[0] == replacing_language for language in languages), f"Language \"{replacing_language}\" which replaces regional variants is not contained in the languages.")
     for language in sorted(languages, key=lambda dataset: dataset):
         file_content = file_content+f'        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("{language[0]}"):\n            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("{language[0]}"), "{language[0]}", "{language[1]}"))\n'
     file_content = file_content+"\n        return result\n"
@@ -82,7 +115,12 @@ class CountryData:
             assert_not_none(country_code_iso3166_1_alpha_3)
             flag_emoji: str = get_flag_emoji_for_country_code(country_code)
             file_content = file_content+f'        languages_for_{country_code}: list[Language] = []\n'
-            for language_abbreviation_iso639_3, language_name in dataset["languages"].items():  # pylint:disable=unused-variable
+            language_abbreviations_iso639_3: list[str] = []
+            for language_abbreviation_iso639_3 in dataset["languages"].keys():
+                effective_language_abbreviation_iso639_3 = get_effective_iso639_3_code(language_abbreviation_iso639_3)
+                if effective_language_abbreviation_iso639_3 not in language_abbreviations_iso639_3:
+                    language_abbreviations_iso639_3.append(effective_language_abbreviation_iso639_3)
+            for language_abbreviation_iso639_3 in language_abbreviations_iso639_3:
                 file_content = file_content+f'        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("{language_abbreviation_iso639_3}"):\n            languages_for_{country_code}.append(language_utilities.get_language_from_code_iso639_3("{language_abbreviation_iso639_3}"))\n'
             file_content = file_content+f'        result.append(Country("{common_name_in_english}", "{official_name_in_english}", "{country_code}", "{country_code_iso3166_1_alpha_3}", "{flag_emoji}", languages_for_{country_code}))\n        \n'
     file_content = file_content+"\n        return result\n"

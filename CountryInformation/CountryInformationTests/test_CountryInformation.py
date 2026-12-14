@@ -59,6 +59,47 @@ class CountryInformation(unittest.TestCase):
         assert filipino_languages[0].name_in_english == "Filipino"
         assert filipino_languages[0].abbreviation_iso639_1 == "tl"
 
+    def test_get_all_languages_does_not_contain_regional_variants_without_own_iso639_1_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        all_languages = ci.get_all_languages()
+
+        # assert
+        iso639_3_codes = [language.abbreviation_iso639_3 for language in all_languages]
+        assert "bar" not in iso639_3_codes  # Austro-Bavarian German
+        assert "gsw" not in iso639_3_codes  # Swiss German
+        assert "prs" not in iso639_3_codes  # Dari
+
+    def test_get_all_languages_contains_additional_widely_spoken_languages(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        all_languages = ci.get_all_languages()
+
+        # assert
+        iso639_1_codes = [language.abbreviation_iso639_1 for language in all_languages]
+        for iso639_1_code in ["gu", "ha", "jv", "kn", "ku", "mr", "pa", "su", "te"]:
+            assert iso639_1_code in iso639_1_codes, f"Language \"{iso639_1_code}\" is missing."
+
+    def test_get_all_common_culture_language_combinations_contains_cultures_of_replaced_regional_variants(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        all_common_culture_language_combinations = ci.get_all_common_culture_language_combinations()
+
+        # assert
+        display_names = {cultured_language.get_abbreviation(): cultured_language.get_display_name_in_english() for cultured_language in all_common_culture_language_combinations}
+        assert display_names["de-AT"] == "German (Austria)"
+        assert display_names["de-CH"] == "German (Switzerland)"
+        assert display_names["fa-AF"] == "Persian (Farsi) (Afghanistan)"
+
     def test_get_translation_framework_language_codes_for_german(self) -> None:
 
         # arrange
@@ -141,7 +182,32 @@ class CountryInformation(unittest.TestCase):
 
         # assert
         assert cultured_language.get_display_name_in_english() == "German"
-        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇩🇪"
+        assert cultured_language.get_abbreviation() == "de"
+        assert not cultured_language.country_is_available()
+
+    def test_get_cultured_language_from_culture_code_with_bare_language_code_which_is_also_a_country_code(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        cultured_language = ci.get_cultured_language_from_culture_code("ar")  # "AR" is the country-code of Argentina, which is unrelated to Arabic
+
+        # assert
+        assert cultured_language.get_display_name_in_english() == "Arabic"
+        assert cultured_language.get_country() is None
+
+    def test_get_cultured_language_from_culture_code_bare_language_code_is_not_equal_to_culture_of_country(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+        german_in_germany = ci.get_cultured_language_from_culture_code("de-DE")
+
+        # act
+        german = ci.get_cultured_language_from_culture_code("de")
+
+        # assert
+        assert german != german_in_germany
 
     def test_get_cultured_language_from_culture_code_with_language_and_country_code(self) -> None:
 
@@ -153,7 +219,7 @@ class CountryInformation(unittest.TestCase):
 
         # assert
         assert cultured_language.get_display_name_in_english() == "German (Austria)"
-        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇦🇹"
+        assert cultured_language.get_country().flag_emoji == "🇦🇹"
 
     def test_get_cultured_language_from_culture_code_with_explicit_home_country_code(self) -> None:
 
@@ -165,7 +231,7 @@ class CountryInformation(unittest.TestCase):
 
         # assert
         assert cultured_language.get_display_name_in_english() == "German (Germany)"
-        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇩🇪"
+        assert cultured_language.get_country().flag_emoji == "🇩🇪"
 
     def test_get_cultured_language_from_culture_code_for_filipino(self) -> None:
 
@@ -178,7 +244,7 @@ class CountryInformation(unittest.TestCase):
         # assert
         assert cultured_language.get_display_name_in_english() == "Filipino (Philippines)"
         assert cultured_language.get_abbreviation() == "tl-PH"
-        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇵🇭"
+        assert cultured_language.get_country().flag_emoji == "🇵🇭"
 
     def test_get_cultured_language_from_culture_code_with_unknown_country_code(self) -> None:
 
@@ -201,7 +267,6 @@ class CountryInformation(unittest.TestCase):
         assert cultured_language.get_display_name_in_english() == "English"
         assert cultured_language.get_abbreviation() == "en"
         assert not cultured_language.country_is_available()
-        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇺🇸"
 
     def test_get_cultured_language_from_culture_code_with_lowercase_country_code(self) -> None:
 
@@ -251,7 +316,7 @@ class CountryInformation(unittest.TestCase):
 
         # assert
         assert cultured_language.get_display_name_in_english() == "German (Austria)"
-        assert cultured_language.get_country_or_associated_country().flag_emoji == "🇦🇹"
+        assert cultured_language.get_country().flag_emoji == "🇦🇹"
 
     def __assert_no_duplicates(self,objects:set[str],attribute_name:str):
         seen = set()
@@ -268,6 +333,11 @@ class CountryInformation(unittest.TestCase):
 
     def __assert_no_duplicated_language_entries(self,all_languages:list[Language]):
         self.__assert_no_duplicates([x.abbreviation_iso639_3 for x in all_languages],"abbreviation_iso639_3")
+
+    def __assert_csv_column_has_no_duplicates(self, csv_file: str, column_index: int, column_name: str) -> None:
+        # reads the written file (and not the data it was created from) so that the check covers what the consumers of the file actually get.
+        values = [line.split(";")[column_index] for line in GeneralUtilities.read_lines_from_file(csv_file)]
+        self.__assert_no_duplicates(values, f"{column_name} in {os.path.basename(csv_file)}")
 
     def __assert_csv_files_have_lf_line_endings(self, folder: str) -> None:
         # the generated files must be identical on every operating-system, so they must only contain LF as line-ending.
@@ -313,6 +383,7 @@ class CountryInformation(unittest.TestCase):
         language_lines = [f"{language.name_in_english};{language.abbreviation_iso639_1};{language.abbreviation_iso639_3}" for language in all_languages]
         GeneralUtilities.write_lines_to_file(languages_file, language_lines)
         self.__assert_no_duplicated_language_entries(all_languages)
+        self.__assert_csv_column_has_no_duplicates(languages_file, 1, "iso639-1-code")
 
         framework_notations_of_languages_file = os.path.join(target_folder, "FrameworkNotationsOfLanguages.csv")  # columns: language;iso639-1-code;iso639-3-code;angular-notation;flutter-notation;android-notation
         GeneralUtilities.ensure_file_exists(framework_notations_of_languages_file)

@@ -193,6 +193,8 @@ gn-AR;gn
 gn-BO;gn
 gn-PY;gn
 gn;en
+gu;en
+ha;en
 he-IL;he
 he;en
 hi-IN;hi
@@ -221,6 +223,7 @@ it-VA;it
 it;en
 ja-JP;ja
 ja;en
+jv;en
 ka-GE;ka
 ka;en
 kg-CD;kg
@@ -230,9 +233,11 @@ kk-KZ;kk
 kk;en
 km-KH;km
 km;en
+kn;en
 ko-KP;ko
 ko-KR;ko
 ko;en
+ku;en
 ky-KG;ky
 ky;en
 la-VA;la
@@ -258,6 +263,7 @@ mk-MK;mk
 mk;en
 mn-MN;mn
 mn;en
+mr;en
 ms-BN;ms
 ms-MY;ms
 ms-SG;ms
@@ -287,6 +293,7 @@ nr;en
 ny-MW;ny
 ny-ZW;ny
 ny;en
+pa;en
 pl-PL;pl
 pl;en
 ps-AF;ps
@@ -349,6 +356,7 @@ st-LS;st
 st-ZA;st
 st-ZW;st
 st;en
+su;en
 sv-FI;sv
 sv-SE;sv
 sv;en
@@ -361,6 +369,7 @@ ta-IN;ta
 ta-LK;ta
 ta-SG;ta
 ta;en
+te;en
 tg-TJ;tg
 tg;en
 th-TH;th

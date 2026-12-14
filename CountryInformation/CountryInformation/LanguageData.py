@@ -18,8 +18,6 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("aym"), "aym", "Aymara"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("aze"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("aze"), "aze", "Azerbaijani"))
-        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("bar"):
-            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("bar"), "bar", "Austro-Bavarian German"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("bel"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("bel"), "bel", "Belarusian"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("ben"):
@@ -76,10 +74,12 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("gle"), "gle", "Irish"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("grn"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("grn"), "grn", "Guaraní"))
-        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("gsw"):
-            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("gsw"), "gsw", "Swiss German"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("guj"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("guj"), "guj", "Gujarati"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("hat"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("hat"), "hat", "Haitian Creole"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("hau"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("hau"), "hau", "Hausa"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("heb"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("heb"), "heb", "Hebrew"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("her"):
@@ -106,8 +106,12 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("ita"), "ita", "Italian"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("jam"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("jam"), "jam", "Jamaican Patois"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("jav"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("jav"), "jav", "Javanese"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("jpn"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("jpn"), "jpn", "Japanese"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("kan"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("kan"), "kan", "Kannada"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("kat"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("kat"), "kat", "Georgian"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("kaz"):
@@ -126,6 +130,8 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("kon"), "kon", "Kikongo"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("kor"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("kor"), "kor", "Korean"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("kur"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("kur"), "kur", "Kurdish"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("kwn"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("kwn"), "kwn", "Kwangali"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("lao"):
@@ -146,6 +152,8 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("lua"), "lua", "Tshiluba"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("mah"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("mah"), "mah", "Marshallese"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("mar"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("mar"), "mar", "Marathi"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("mfe"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("mfe"), "mfe", "Mauritian Creole"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("mkd"):
@@ -186,6 +194,8 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("nya"), "nya", "Chewa"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("nzs"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("nzs"), "nzs", "New Zealand Sign Language"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("pan"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("pan"), "pan", "Punjabi"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("pau"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("pau"), "pau", "Palauan"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("pol"):
@@ -194,8 +204,6 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("por"), "por", "Portuguese"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("pov"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("pov"), "pov", "Upper Guinea Creole"))
-        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("prs"):
-            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("prs"), "prs", "Dari"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("pus"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("pus"), "pus", "Pashto"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("que"):
@@ -234,12 +242,16 @@ class LanguageData:
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("srp"), "srp", "Serbian"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("ssw"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("ssw"), "ssw", "Swazi"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("sun"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("sun"), "sun", "Sundanese"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("swa"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("swa"), "swa", "Swahili"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("swe"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("swe"), "swe", "Swedish"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("tam"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("tam"), "tam", "Tamil"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("tel"):
+            result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("tel"), "tel", "Telugu"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("tet"):
             result.append(Language(LanguageCodeConversionUtilities().get_iso639_1_code_from_iso639_3("tet"), "tet", "Tetum"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("tgk"):
