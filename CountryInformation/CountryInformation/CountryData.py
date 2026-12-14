@@ -11,8 +11,8 @@ class CountryData:
         language_utilities: LanguageUtilities = LanguageUtilities(None)
 
         languages_for_AF: list[Language] = []
-        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("prs"):
-            languages_for_AF.append(language_utilities.get_language_from_code_iso639_3("prs"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("fas"):
+            languages_for_AF.append(language_utilities.get_language_from_code_iso639_3("fas"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("pus"):
             languages_for_AF.append(language_utilities.get_language_from_code_iso639_3("pus"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("tuk"):
@@ -62,8 +62,8 @@ class CountryData:
         result.append(Country("Australia", "Commonwealth of Australia", "AU", "AUS", "🇦🇺", languages_for_AU))
         
         languages_for_AT: list[Language] = []
-        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("bar"):
-            languages_for_AT.append(language_utilities.get_language_from_code_iso639_3("bar"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("deu"):
+            languages_for_AT.append(language_utilities.get_language_from_code_iso639_3("deu"))
         result.append(Country("Austria", "Republic of Austria", "AT", "AUT", "🇦🇹", languages_for_AT))
         
         languages_for_AZ: list[Language] = []
@@ -1055,8 +1055,8 @@ class CountryData:
         languages_for_CH: list[Language] = []
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("fra"):
             languages_for_CH.append(language_utilities.get_language_from_code_iso639_3("fra"))
-        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("gsw"):
-            languages_for_CH.append(language_utilities.get_language_from_code_iso639_3("gsw"))
+        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("deu"):
+            languages_for_CH.append(language_utilities.get_language_from_code_iso639_3("deu"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("ita"):
             languages_for_CH.append(language_utilities.get_language_from_code_iso639_3("ita"))
         if LanguageCodeConversionUtilities().iso639_3_code_is_supported("roh"):

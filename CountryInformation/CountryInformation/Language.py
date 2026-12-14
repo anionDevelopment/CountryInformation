@@ -1,7 +1,7 @@
 
 
 class Language:
-    """A language. Two languages are equal if their names in English are equal, because the ISO-639-1-code is not unique (e.g. German and Swiss German both use "de")."""
+    """A language. Two languages are equal if their names in English are equal."""
     name_in_english: str
     abbreviation_iso639_1: str
     abbreviation_iso639_3: str

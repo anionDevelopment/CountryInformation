@@ -43,12 +43,24 @@ Contains one line per language.
 | 2      | Language-code ([ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1)) | `de`     |
 | 3      | Language-code ([ISO 639-3](https://en.wikipedia.org/wiki/ISO_639-3)) | `deu`    |
 
-Hint: Some languages do not have an own ISO 639-1 code.
-For these languages the ISO 639-1 code of a related language is used. Examples:
+Every ISO 639-1 code is contained at most once.
 
-- `Filipino` (`fil`) uses `tl` (Tagalog).
-- `Swiss German` (`gsw`) and `Austro-Bavarian German` (`bar`) use `de`.
-- `Dari` (`prs`) uses `fa`.
+Hint: Some languages do not have an own ISO 639-1 code.
+For these languages the ISO 639-1 code of a related language is used, for example `Filipino` (`fil`) uses `tl` (Tagalog).
+
+Regional variants of a language which do not have an own ISO 639-1 code are not contained.
+In the data of the countries they are replaced by the language which they are a variant of, so that the culture of the country is still available:
+
+- `Austro-Bavarian German` (`bar`) is replaced by `German` (`deu`), for example for `de-AT`.
+- `Swiss German` (`gsw`) is replaced by `German` (`deu`), for example for `de-CH`.
+- `Dari` (`prs`) is replaced by `Persian (Farsi)` (`fas`), for example for `fa-AF`.
+
+This replacement is defined in `regional_variants_replaced_by_their_language` in `CountryInformation/Other/CommonTasks.py`.
+
+The upstream-data only contain languages which are an official language on national level.
+Some widely spoken languages which are not contained there (for example `Punjabi` (`pan`)) are added during the generation.
+They are not assigned to any country, so there is no culture (like `pa-IN`) for them.
+These languages are defined in `additional_languages` in `CountryInformation/Other/CommonTasks.py`.
 
 ## FrameworkNotationsOfLanguages.csv
 

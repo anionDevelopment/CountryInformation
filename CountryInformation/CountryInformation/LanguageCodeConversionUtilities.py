@@ -28,7 +28,6 @@ class LanguageCodeConversionUtilities:
         "bak": "ba",
         "bam": "bm",
         "baq": "eu",
-        "bar": "de",  # because in fact you want to have de-AT as culture for Austria. But the problem is that "bar" does not have an iso-639-1-code.
         "bel": "be",
         "ben": "bn",
         "bih": "bh",
@@ -79,7 +78,6 @@ class LanguageCodeConversionUtilities:
         "gre": "el",
         "grn": "gn",
         "guj": "gu",
-        "gsw": "de",  # because in fact you want to have de-CH as culture for Switzerland. But the problem is that "gsw" does not have an iso-639-1-code.
         "hat": "ht",
         "hau": "ha",
         "heb": "he",
@@ -160,7 +158,6 @@ class LanguageCodeConversionUtilities:
         "pli": "pi",
         "pol": "pl",
         "por": "pt",
-        "prs": "fa",  # because in fact you want to have fa-AF as culture for Afghanistan. But the problem is that "prs" does not have an iso-639-1-code.
         "pus": "ps",
         "que": "qu",
         "roh": "rm",

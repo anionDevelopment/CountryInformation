@@ -9,7 +9,7 @@ from .CacheForLanguages import CacheForLanguages
 from .TranslationFrameworkLanguageCodeUtilities import TranslationFrameworkLanguageCodeUtilities
 from .CommonForeignLanguagesInCountriesUtilities import CommonForeignLanguagesInCountriesUtilities
 
-version = "1.0.20"
+version = "1.0.21"
 __version__ = version
 
 
@@ -38,7 +38,9 @@ class CountryInformationCore:
     @GeneralUtilities.check_arguments
     def get_all_languages(self) -> list[Language]:
         """Returns all languages which are spoken in at least one of the countries, sorted by their name in English.
-        Some languages without an own ISO-639-1-code share the ISO-639-1-code of a related language (e.g. Swiss German uses "de")."""
+        Every ISO-639-1-code is contained at most once. A language without an own ISO-639-1-code uses the ISO-639-1-code of a related language
+        (e.g. Filipino uses "tl"). Regional variants without an own ISO-639-1-code (e.g. Swiss German) are not contained, they are replaced by
+        the language which they are a variant of (e.g. German) when the data are generated."""
         return self.__cache_for_languages.get_all_languages()
 
     @GeneralUtilities.check_arguments
@@ -70,7 +72,7 @@ class CountryInformationCore:
 
     @GeneralUtilities.check_arguments
     def get_cultured_language_from_culture_code(self, culture_code: str) -> CulturedLanguage:
-        """Returns the culture for a culture-code like "de" or "de-AT".
+        """Returns the culture for a culture-code like "de" or "de-AT". A bare language-code (e.g. "de") results in a culture without a country.
         Raises a ValueError if the language-code or the country-code is unknown.
         See CultureUtilities.get_cultured_language_from_culture_code for details."""
         return self.__culture_utilities.get_cultured_language_from_culture_code(culture_code)
