@@ -33,6 +33,47 @@ class CountryInformation(unittest.TestCase):
         austria = [country for country in all_countries if country.country_code == "AT"][0]
         assert austria.country_code_iso3166_1_alpha_3 == "AUT"
 
+    def test_get_all_countries_contains_additional_country_data(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        all_countries = ci.get_all_countries()
+
+        # assert
+        switzerland = [country for country in all_countries if country.country_code == "CH"][0]
+        assert switzerland.country_code_iso3166_1_numeric == "756"
+        assert switzerland.country_code_ioc == "SUI"
+        assert [currency.code_iso4217 for currency in switzerland.currencies] == ["CHF"]
+        assert switzerland.currencies[0].name_in_english == "Swiss franc"
+        assert switzerland.capitals == ["Bern"]
+        assert switzerland.region == "Europe"
+        assert switzerland.subregion == "Western Europe"
+        assert switzerland.top_level_domains == [".ch"]
+        assert switzerland.calling_codes == ["+41"]
+        assert "DEU" in switzerland.bordering_countries_iso3166_1_alpha_3
+        assert switzerland.area_in_square_kilometers == 41284.0
+        assert switzerland.latitude == 47.0
+        assert switzerland.longitude == 8.0
+        assert switzerland.is_landlocked
+        assert switzerland.is_un_member
+        assert switzerland.demonym_in_english_female == "Swiss"
+        assert switzerland.demonym_in_english_male == "Swiss"
+        assert "Schweiz" in switzerland.alternative_spellings
+
+    def test_get_all_countries_contains_country_without_currency(self) -> None:
+
+        # arrange
+        ci: CountryInformationCore = CountryInformationCore()
+
+        # act
+        all_countries = ci.get_all_countries()
+
+        # assert
+        micronesia = [country for country in all_countries if country.country_code == "FM"][0]
+        assert micronesia.currencies == []
+
     def test_get_all_languages(self) -> None:
 
         # arrange
@@ -339,6 +380,42 @@ class CountryInformation(unittest.TestCase):
         values = [line.split(";")[column_index] for line in GeneralUtilities.read_lines_from_file(csv_file)]
         self.__assert_no_duplicates(values, f"{column_name} in {os.path.basename(csv_file)}")
 
+    def __assert_csv_file_has_column_count(self, csv_file: str, expected_column_count: int) -> None:
+        # ensures that no value contains the column-separator.
+        for line in GeneralUtilities.read_lines_from_file(csv_file):
+            assert len(line.split(";")) == expected_column_count, f"Line \"{line}\" in \"{os.path.basename(csv_file)}\" does not have {expected_column_count} columns."
+
+    def __to_csv_list(self, values: list[str]) -> str:
+        # "," is used as separator for lists (like in CommonForeignLanguagesInCountries.csv), so it must not occur in the items.
+        for value in values:
+            assert "," not in value and ";" not in value, f"Value \"{value}\" contains a separator."
+        return ",".join(values)
+
+    def __to_csv_bool(self, value: bool) -> str:
+        return "true" if value else "false"
+
+    def __get_countries_csv_line(self, country: Country) -> str:
+        columns: list[str] = [
+            country.common_name_in_english,
+            country.country_code,
+            country.official_name_in_english,
+            country.country_code_iso3166_1_alpha_3,
+            country.flag_emoji,
+            country.country_code_iso3166_1_numeric,
+            self.__to_csv_list([language.abbreviation_iso639_3 for language in country.languages]),
+            self.__to_csv_list([currency.code_iso4217 for currency in country.currencies]),
+            self.__to_csv_list([currency.name_in_english for currency in country.currencies]),
+            self.__to_csv_list([currency.symbol for currency in country.currencies]),
+            self.__to_csv_list(country.capitals),
+            self.__to_csv_list(country.top_level_domains),
+            self.__to_csv_list(country.calling_codes),
+            self.__to_csv_list(country.bordering_countries_iso3166_1_alpha_3),
+            str(country.area_in_square_kilometers),
+            self.__to_csv_bool(country.is_landlocked),
+            self.__to_csv_bool(country.is_un_member),
+        ]
+        return ";".join(columns)
+
     def __assert_csv_files_have_lf_line_endings(self, folder: str) -> None:
         # the generated files must be identical on every operating-system, so they must only contain LF as line-ending.
         for file_name in sorted(os.listdir(folder)):
@@ -369,9 +446,11 @@ class CountryInformation(unittest.TestCase):
         all_countries: list[Country] = ci.get_all_countries()
         countries_file = os.path.join(target_folder, "Countries.csv")
         GeneralUtilities.ensure_file_exists(countries_file)
-        countries_lines = [f"{country.common_name_in_english};{country.country_code};{country.official_name_in_english};{country.country_code_iso3166_1_alpha_3};{country.flag_emoji}" for country in all_countries]
+        countries_lines = [self.__get_countries_csv_line(country) for country in all_countries]
         GeneralUtilities.write_lines_to_file(countries_file, countries_lines)
         self.__assert_no_duplicated_country_entries(all_countries)
+        self.__assert_csv_file_has_column_count(countries_file, 17)
+        self.__assert_csv_column_has_no_duplicates(countries_file, 1, "iso3166-1-alpha-2-code")
 
         flags_source_folder = GeneralUtilities.resolve_relative_path("../Other/Resources/RawData/Flags", current_folder)
         flags_zip_file = os.path.join(target_folder, "Flags.zip")

@@ -1,6 +1,6 @@
 # CountryInformation
 
-CountryInformation is a Python-library which provides country- and language-information (country-names, ISO 3166-1-country-codes, ISO 639-1-/ISO 639-3-language-codes, flag-emojis and culture-codes in the RFC 5646/BCP 47-format) in a way which is well processable programmatically.
+CountryInformation is a Python-library which provides country- and language-information (country-names, ISO 3166-1-country-codes, ISO 639-1-/ISO 639-3-language-codes, flag-emojis, official languages, currencies, capitals, regions, top-level-domains, calling-codes, neighboring countries, area, coordinates, demonyms and culture-codes in the RFC 5646/BCP 47-format) in a way which is well processable programmatically.
 The data are based on [countries](https://github.com/mledoze/countries) and contain only independent countries.
 
 ## Installation

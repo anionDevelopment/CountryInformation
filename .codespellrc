@@ -1,7 +1,7 @@
 [codespell]
-# Skip VCS, generated/build output, bulk reference data, the PGP-signature of security.txt and the third-party git submodule.
+# Skip VCS, generated/build output, bulk reference data, the country-data generated from the upstream-data (contains names in many languages), the PGP-signature of security.txt and the third-party git submodule.
 # Each folder is listed twice: The pattern without "/*" skips the folder when codespell walks the repository itself,
 # the pattern with "/*" skips the files in that folder when the files are passed to codespell explicitly (as sclinting does).
-skip = ./.git,./CountryInformation/build,./CountryInformation/build/*,./CountryInformation/Other/Artifacts,./CountryInformation/Other/Artifacts/*,./CountryInformation/CountryInformation.egg-info,./CountryInformation/CountryInformation.egg-info/*,./CountryInformation/Other/Resources/Data,./CountryInformation/Other/Resources/Data/*,./CountryInformation/Other/Resources/RawData,./CountryInformation/Other/Resources/RawData/*,./Other/Resources/Submodules,./Other/Resources/Submodules/*,./.well-known/security.txt
+skip = ./.git,./CountryInformation/build,./CountryInformation/build/*,./CountryInformation/Other/Artifacts,./CountryInformation/Other/Artifacts/*,./CountryInformation/CountryInformation.egg-info,./CountryInformation/CountryInformation.egg-info/*,./CountryInformation/Other/Resources/Data,./CountryInformation/Other/Resources/Data/*,./CountryInformation/Other/Resources/RawData,./CountryInformation/Other/Resources/RawData/*,./Other/Resources/Submodules,./Other/Resources/Submodules/*,./.well-known/security.txt,./CountryInformation/CountryInformation/CountryData.py
 # The following are ISO 639 language codes and ISO 3166-1 alpha-3 country codes (string literals / dict values / case labels in the country/language data), not misspellings.
 ignore-words-list = nd,som,tha,vie,toi,fo,sme,te,wel,caf,nam

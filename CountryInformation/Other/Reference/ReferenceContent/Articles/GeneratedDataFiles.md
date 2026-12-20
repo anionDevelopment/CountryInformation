@@ -18,14 +18,30 @@ The test also copies them to `CountryInformation/Other/Artifacts/Data`.
 
 Contains one line per country.
 
-| Column | Content                                                                                            | Example                       |
-| ------ | -------------------------------------------------------------------------------------------------- | ----------------------------- |
-| 1      | Common name in English                                                                             | `Germany`                     |
-| 2      | Country-code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2))              | `DE`                          |
-| 3      | Official name in English                                                                           | `Federal Republic of Germany` |
-| 4      | Country-code ([ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3))              | `DEU`                         |
-| 5      | Flag-emoji                                                                                         | `🇩🇪`                          |
-| 6      | Language-code used by [Android](https://developer.android.com/guide/topics/resources/localization) | `fil`                         |
+| Column | Content                                                                                                | Example                               |
+| ------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------- |
+| 1      | Common name in English                                                                                 | `Germany`                             |
+| 2      | Country-code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2))                  | `DE`                                  |
+| 3      | Official name in English                                                                               | `Federal Republic of Germany`         |
+| 4      | Country-code ([ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3))                  | `DEU`                                 |
+| 5      | Flag-emoji                                                                                             | `🇩🇪`                                  |
+| 6      | Country-code ([ISO 3166-1 numeric](https://en.wikipedia.org/wiki/ISO_3166-1_numeric), always 3 digits) | `276`                                 |
+| 7      | List of official languages (ISO 639-3 language-codes, see `Languages.csv`)                             | `deu`                                 |
+| 8      | List of currency-codes ([ISO 4217](https://en.wikipedia.org/wiki/ISO_4217))                            | `EUR`                                 |
+| 9      | List of currency-names in English (same order as column 8)                                             | `Euro`                                |
+| 10     | List of currency-symbols (same order as column 8)                                                      | `€`                                   |
+| 11     | List of capitals                                                                                       | `Berlin`                              |
+| 12     | List of top-level-domains                                                                              | `.de`                                 |
+| 13     | List of calling-codes                                                                                  | `+49`                                 |
+| 14     | List of bordering countries (ISO 3166-1 alpha-3 country-codes, may contain dependent territories)      | `AUT,BEL,CZE,DNK,FRA,LUX,NLD,POL,CHE` |
+| 15     | Area in square kilometers                                                                              | `357114.0`                            |
+| 16     | Landlocked (`true` or `false`)                                                                         | `false`                               |
+| 17     | Member of the United Nations (`true` or `false`)                                                       | `true`                                |
+
+The items of a list are separated by `,`.
+An empty list is an empty value (for example the currencies of `Micronesia`).
+The source of the data is the upstream-data of [countries](https://github.com/mledoze/countries).
+Not all data of the upstream-data are contained in this file (for example the region, the coordinates and the demonyms are not contained), but they are available in the class `Country` of the library.
 
 ## Flags.zip
 
