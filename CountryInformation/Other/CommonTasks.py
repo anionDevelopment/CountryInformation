@@ -88,10 +88,66 @@ class LanguageData:
     GeneralUtilities.write_text_to_file(target_file, file_content)
 
 
+maximal_amount_of_list_items_per_line: int = 20
+indentation_of_constructor_arguments: str = " " * 12
+
+
+def to_python_literal(value) -> str:
+    # repr returns a valid python-literal for str, bool and float (including correct escaping of quotes).
+    return repr(value)
+
+
+def to_python_list_literal(items: list[str]) -> str:
+    # long lists (e.g. the calling-codes of "US") are split into several lines so that the generated file does not exceed the maximal line-length of the linter.
+    if len(items) <= maximal_amount_of_list_items_per_line:
+        return "[" + ", ".join(items) + "]"
+    lines: list[str] = []
+    for index in range(0, len(items), maximal_amount_of_list_items_per_line):
+        lines.append(indentation_of_constructor_arguments + "    " + ", ".join(items[index:index + maximal_amount_of_list_items_per_line]) + ",")
+    return "[\n" + "\n".join(lines) + "\n" + indentation_of_constructor_arguments + "]"
+
+
+def to_python_string_list_literal(values: list[str]) -> str:
+    return to_python_list_literal([to_python_literal(value) for value in values])
+
+
+def get_currencies(dataset) -> list[tuple[str, str, str]]:
+    currencies = dataset["currencies"]
+    if isinstance(currencies, list):
+        # the upstream-data contain an empty list instead of an empty object for countries without own currency (e.g. "FM")
+        GeneralUtilities.assert_condition(len(currencies) == 0, f"Unexpected currencies-format for country \"{dataset['cca2']}\".")
+        return []
+    return [(currency_code, currency["name"], currency["symbol"]) for currency_code, currency in currencies.items()]
+
+
+def get_additional_country_arguments(dataset) -> list[str]:
+    # returns the arguments of the Country-constructor which are directly taken from the upstream-data (without any conversion of codes).
+    demonyms_in_english = dataset["demonyms"]["eng"]
+    return [
+        f"country_code_iso3166_1_numeric={to_python_literal(dataset['ccn3'])}",
+        f"country_code_ioc={to_python_literal(dataset['cioc'])}",
+        f"capitals={to_python_string_list_literal(dataset['capital'])}",
+        f"region={to_python_literal(dataset['region'])}",
+        f"subregion={to_python_literal(dataset['subregion'])}",
+        f"top_level_domains={to_python_string_list_literal(dataset['tld'])}",
+        f"calling_codes={to_python_string_list_literal(dataset['callingCodes'])}",
+        f"bordering_countries_iso3166_1_alpha_3={to_python_string_list_literal(dataset['borders'])}",
+        f"area_in_square_kilometers={to_python_literal(float(dataset['area']))}",
+        f"latitude={to_python_literal(float(dataset['latlng'][0]))}",
+        f"longitude={to_python_literal(float(dataset['latlng'][1]))}",
+        f"is_landlocked={to_python_literal(dataset['landlocked'])}",
+        f"is_un_member={to_python_literal(dataset['unMember'])}",
+        f"demonym_in_english_female={to_python_literal(demonyms_in_english['f'])}",
+        f"demonym_in_english_male={to_python_literal(demonyms_in_english['m'])}",
+        f"alternative_spellings={to_python_string_list_literal(dataset['altSpellings'])}",
+    ]
+
+
 @GeneralUtilities.check_arguments
 def generate_countries_file(target_file: str, datasets) -> None:
     file_content = """# The content of this file is generated.
 from .Country import Country
+from .Currency import Currency
 from .Language import Language
 from .LanguageUtilities import LanguageUtilities
 from .LanguageCodeConversionUtilities import LanguageCodeConversionUtilities
@@ -122,7 +178,19 @@ class CountryData:
                     language_abbreviations_iso639_3.append(effective_language_abbreviation_iso639_3)
             for language_abbreviation_iso639_3 in language_abbreviations_iso639_3:
                 file_content = file_content+f'        if LanguageCodeConversionUtilities().iso639_3_code_is_supported("{language_abbreviation_iso639_3}"):\n            languages_for_{country_code}.append(language_utilities.get_language_from_code_iso639_3("{language_abbreviation_iso639_3}"))\n'
-            file_content = file_content+f'        result.append(Country("{common_name_in_english}", "{official_name_in_english}", "{country_code}", "{country_code_iso3166_1_alpha_3}", "{flag_emoji}", languages_for_{country_code}))\n        \n'
+            currencies = to_python_list_literal([f"Currency({to_python_literal(code)}, {to_python_literal(name)}, {to_python_literal(symbol)})" for code, name, symbol in get_currencies(dataset)])
+            arguments: list[str] = [
+                to_python_literal(common_name_in_english),
+                to_python_literal(official_name_in_english),
+                to_python_literal(country_code),
+                to_python_literal(country_code_iso3166_1_alpha_3),
+                f"flag_emoji={to_python_literal(flag_emoji)}",
+                f"languages=languages_for_{country_code}",
+                f"currencies={currencies}",
+            ] + get_additional_country_arguments(dataset)
+            # one argument per line so that the generated file does not exceed the maximal line-length of the linter
+            arguments_content = "".join([f"{indentation_of_constructor_arguments}{argument},\n" for argument in arguments])
+            file_content = file_content+f'        result.append(Country(\n{arguments_content}        ))\n        \n'
     file_content = file_content+"\n        return result\n"
     GeneralUtilities.ensure_file_exists(target_file)
     GeneralUtilities.write_text_to_file(target_file, file_content)
